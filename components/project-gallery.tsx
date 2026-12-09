@@ -1,0 +1,113 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import type { ProjectMedia } from "@/data/portfolio";
+
+/**
+ * Interactive multi-screen viewer for project case studies with keyboard navigation
+ * and thumbnail switching.
+ */
+export function ProjectGallery({ items }: { items: ProjectMedia[] }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  if (items.length === 0) return null;
+
+  const active = items[activeIndex] ?? items[0];
+
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (items.length <= 1) return;
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % items.length);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      setActiveIndex((prev) => (prev - 1 + items.length) % items.length);
+    }
+  };
+
+  return (
+    <div
+      onKeyDown={handleKeyDown}
+      tabIndex={0}
+      aria-label="Project screenshot gallery"
+      className="space-y-4 focus:outline-none"
+    >
+      <div className="overflow-hidden rounded-xl border border-white/10 bg-[#11151c] p-2">
+        <div
+          className="relative w-full overflow-hidden rounded-lg border border-white/8 bg-[#0a0c10]"
+          style={{ aspectRatio: `${active.width} / ${active.height}` }}
+        >
+          <Image
+            key={active.src}
+            src={active.src}
+            alt={active.alt}
+            fill
+            priority
+            sizes="(max-width: 1152px) 100vw, 1120px"
+            className="object-cover object-top"
+          />
+        </div>
+
+        <div className="flex flex-col justify-between gap-2 px-2 pt-3 pb-1 sm:flex-row sm:items-center">
+          <p className="text-xs leading-relaxed text-[#cbd5e1]">{active.caption}</p>
+          <span className="shrink-0 font-mono text-xs text-[#64748b]">
+            {String(activeIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+          </span>
+        </div>
+      </div>
+
+      {items.length > 1 && (
+        <div
+          role="tablist"
+          aria-label="Select project screen"
+          className={`grid gap-3 ${
+            items.length === 2
+              ? "grid-cols-2"
+              : items.length === 3
+                ? "grid-cols-1 sm:grid-cols-3"
+                : "grid-cols-2 sm:grid-cols-4"
+          }`}
+        >
+          {items.map((item, idx) => {
+            const isSelected = idx === activeIndex;
+            return (
+              <button
+                key={item.src}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActiveIndex(idx)}
+                className={`group rounded-xl border p-2 text-left transition-colors ${
+                  isSelected
+                    ? "border-[#2dd4bf]/60 bg-[#161b24]"
+                    : "border-white/8 bg-[#11151c] hover:border-white/25"
+                }`}
+              >
+                <div
+                  className="relative w-full overflow-hidden rounded-md border border-white/8 bg-[#0a0c10]"
+                  style={{ aspectRatio: `${item.width} / ${item.height}` }}
+                >
+                  <Image
+                    src={item.src}
+                    alt={item.label}
+                    fill
+                    sizes="(max-width: 640px) 45vw, 240px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <p
+                  className={`mt-2 truncate font-mono text-xs ${
+                    isSelected ? "text-[#f1f5f9]" : "text-[#94a3b8] group-hover:text-[#cbd5e1]"
+                  }`}
+                >
+                  {item.label}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
