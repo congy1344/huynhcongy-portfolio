@@ -38,6 +38,7 @@ export type Project = {
   gallery: ProjectMedia[];
   technologies: string[];
   links: { label: string; href: string }[];
+  liveNote?: string;
   quickFacts: ProjectQuickFacts;
   sections: ProjectSection[];
 };
@@ -680,6 +681,8 @@ export const projects: Project[] = [
       { label: "Live App", href: "https://tech-nest-beige.vercel.app/" },
       { label: "GitHub Repository", href: "https://github.com/congy1344/TechNest" },
     ],
+    liveNote:
+      "Live demo uses a Render Free backend (sleeps after 15 min idle). First load may take 30–60s to wake up — please wait a moment or refresh once if it times out.",
     quickFacts: {
       role: "Solo Full-Stack & Performance Engineer",
       timeline: "Personal Build (2026)",
@@ -734,6 +737,8 @@ export const projects: Project[] = [
       "Run pgvector cosine ranking inside PostgreSQL and execute slow LLM CV-vs-JD coaching outside database transactions with CV-version-checked caching and Gemini 503 auto-fallback.",
     evidence:
       "Deployed on Vercel and Render; 11 REST endpoints, 5 Flyway migrations, TypeScript stdio MCP server, and 43 automated tests (JUnit 5/Testcontainers, MCP, Playwright E2E) in GitHub Actions CI.",
+    liveNote:
+      "Live demo uses a Render Free backend (sleeps after 15 min idle). First load may take 30–60s to wake up — please wait a moment or refresh once if it times out.",
     image: "/projects/jobradar-live-home.png",
     imageAlt: "JobRadar VN live job search and AI matching interface",
     imageWidth: 1024,
@@ -943,6 +948,8 @@ const projectsVi: Project[] = [
       { label: "Xem trang live", href: "https://tech-nest-beige.vercel.app/" },
       { label: "Mã nguồn GitHub", href: "https://github.com/congy1344/TechNest" },
     ],
+    liveNote:
+      "Bản demo dùng backend Render Free (tự ngủ sau 15 phút không truy cập). Lần mở đầu có thể cần 30–60 giây để khởi động lại — vui lòng chờ một lát hoặc F5 lại trang nếu chưa tải kịp.",
     quickFacts: {
       role: "Kỹ sư Full-Stack & Hiệu năng (Solo)",
       timeline: "Dự án cá nhân (2026)",
@@ -996,14 +1003,16 @@ const projectsVi: Project[] = [
       "Thực hiện xếp hạng cosine ngay trong PostgreSQL pgvector và tách lời gọi LLM giải thích CV-JD ra ngoài database transaction với cache kiểm tra phiên bản CV cùng cơ chế tự chuyển model Gemini khi gặp 503.",
     evidence:
       "Triển khai live trên Vercel và Render; 11 REST endpoint, 5 Flyway migration, TypeScript stdio MCP server và 43 kiểm thử tự động (JUnit 5/Testcontainers, MCP, Playwright E2E) trên GitHub Actions CI.",
+    liveNote:
+      "Bản demo dùng backend Render Free (tự ngủ sau 15 phút không truy cập). Lần mở đầu có thể cần 30–60 giây để khởi động lại — vui lòng chờ một lát hoặc F5 lại trang nếu chưa tải kịp.",
     gallery: [
       {
-        ...projects[1].gallery[0],
+        ...projects[2].gallery[0],
         label: "Tìm kiếm việc làm",
         caption: "Bản triển khai live trên Vercel với bộ lọc đa tiêu chí, banner AI so khớp CV và danh sách tin tuyển dụng IT.",
       },
       {
-        ...projects[1].gallery[1],
+        ...projects[2].gallery[1],
         label: "Chi tiết việc làm",
         caption: "Giao diện Bento chi tiết tin tuyển dụng hiển thị mức lương chuẩn hóa, cấp bậc, tọa độ và nguồn tin.",
       },

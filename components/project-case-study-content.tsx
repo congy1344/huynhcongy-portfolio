@@ -1,5 +1,6 @@
 "use client";
 
+import { Info } from "@phosphor-icons/react";
 import { CaseStudyHeader } from "@/components/case-study-header";
 import { CaseStudyLinkButtons, NextProjectsGrid } from "@/components/case-study-links";
 import { useLanguage } from "@/components/language-provider";
@@ -14,7 +15,7 @@ import {
 } from "@/data/portfolio";
 
 /**
- * Bilingual Case Study view for GreyTest and JobRadar VN.
+ * Bilingual Case Study view for GreyTest, TechNest, and JobRadar VN.
  */
 export function ProjectCaseStudyContent({ slug }: { slug: string }) {
   const { lang } = useLanguage();
@@ -50,6 +51,13 @@ export function ProjectCaseStudyContent({ slug }: { slug: string }) {
           </div>
 
           <CaseStudyLinkButtons links={project.links} />
+
+          {project.liveNote && (
+            <p className="flex max-w-3xl items-start gap-2.5 rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-3 text-sm leading-relaxed text-amber-200/90">
+              <Info size={16} className="mt-0.5 shrink-0 text-amber-300" aria-hidden="true" />
+              <span>{project.liveNote}</span>
+            </p>
+          )}
 
           {/* QUICK FACTS 4-CELL STRIP */}
           <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2 lg:grid-cols-4">

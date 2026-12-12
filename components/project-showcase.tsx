@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight, Info } from "@phosphor-icons/react";
 import { useLanguage } from "@/components/language-provider";
 import { getProjectsContent, uiCopy } from "@/data/portfolio";
 
@@ -120,6 +120,13 @@ export function ProjectShowcase() {
                     </a>
                   )}
                 </div>
+
+                {project.liveNote && (
+                  <p className="flex items-start gap-2 rounded-lg border border-amber-400/20 bg-amber-400/5 px-3 py-2 text-xs leading-relaxed text-amber-200/90">
+                    <Info size={14} className="mt-0.5 shrink-0 text-amber-300" aria-hidden="true" />
+                    <span>{project.liveNote}</span>
+                  </p>
+                )}
               </div>
             </div>
           </article>
