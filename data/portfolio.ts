@@ -265,7 +265,7 @@ export const portfolio = {
     subtext:
       "Software Engineering graduate (completed coursework, awaiting graduation) building Java Spring Boot backends, TypeScript/Next.js apps, AWS deployments, and automated test suites.",
     profile:
-      "Software Engineering graduate at Industrial University of Ho Chi Minh City (completed all coursework, awaiting graduation) with full-stack development experience across Java 17/21, Spring Boot 3, NestJS, TypeScript, React, Next.js, PostgreSQL (pgvector), Redis, Docker, and AWS EC2/ECR deployment. Experienced shipping end-to-end features, AI/MCP workflows, and automated test suites across backend, frontend, and production infrastructure.",
+      "Software Engineering graduate at Industrial University of Ho Chi Minh City (completed all coursework, awaiting graduation) with full-stack development experience across Java 17/21, Spring Boot 3/4, NestJS, TypeScript, React, Next.js, PostgreSQL (pgvector), Redis, Docker, and AWS EC2/ECR deployment. Experienced shipping end-to-end features, AI/MCP workflows, and automated test suites across backend, frontend, and production infrastructure.",
     availability: "Open to Fresher and Junior Software Engineering roles.",
     location: "Ho Chi Minh City, Vietnam",
     email: "huynhcongy2004@gmail.com",
@@ -319,7 +319,7 @@ export const portfolio = {
     {
       area: "Backend & APIs",
       items: [
-        "Spring Boot 3",
+        "Spring Boot (3, 4)",
         "Spring Security (JWT, BCrypt)",
         "Spring Data JPA",
         "NestJS",
@@ -351,6 +351,7 @@ export const portfolio = {
         "Docker & Sandbox",
         "AWS (EC2, ECR, SSM, Caddy)",
         "GitHub Actions CI/CD",
+        "Prometheus / Grafana",
         "OpenAI, Claude & Gemini APIs",
         "MCP SDK",
       ],
@@ -365,6 +366,7 @@ export const portfolio = {
         "Vitest",
         "React Testing Library",
         "Playwright E2E",
+        "k6",
         "JaCoCo",
         "Postman",
       ],
@@ -380,7 +382,7 @@ const portfolioVi = {
     subtext:
       "Cử nhân Kỹ thuật Phần mềm (đã hoàn thành toàn bộ chương trình học, đang chờ xét tốt nghiệp), phát triển backend Java Spring Boot, ứng dụng TypeScript/Next.js, triển khai AWS và kiểm thử tự động.",
     profile:
-      "Đã hoàn thành toàn bộ chương trình ngành Kỹ thuật Phần mềm tại Đại học Công nghiệp TP. Hồ Chí Minh (IUH), đang chờ tốt nghiệp. Có kinh nghiệm thực tập doanh nghiệp trên hệ sinh thái gọi xe điện 3 phân hệ và thực chiến phát triển sản phẩm hoàn chỉnh với Java 17/21, Spring Boot 3, NestJS, TypeScript, React, Next.js, PostgreSQL (pgvector), Redis, Docker và triển khai AWS EC2/ECR.",
+      "Đã hoàn thành toàn bộ chương trình ngành Kỹ thuật Phần mềm tại Đại học Công nghiệp TP. Hồ Chí Minh (IUH), đang chờ tốt nghiệp. Có kinh nghiệm thực tập doanh nghiệp trên hệ sinh thái gọi xe điện 3 phân hệ và thực chiến phát triển sản phẩm hoàn chỉnh với Java 17/21, Spring Boot 3/4, NestJS, TypeScript, React, Next.js, PostgreSQL (pgvector), Redis, Docker và triển khai AWS EC2/ECR.",
     availability: "Sẵn sàng cho các vị trí Fresher và Junior Software Engineer.",
     location: "TP. Hồ Chí Minh, Việt Nam",
   },
@@ -429,7 +431,7 @@ const portfolioVi = {
     {
       area: "Backend & API",
       items: [
-        "Spring Boot 3",
+        "Spring Boot (3, 4)",
         "Spring Security (JWT, BCrypt)",
         "Spring Data JPA",
         "NestJS",
@@ -461,6 +463,7 @@ const portfolioVi = {
         "Docker & Sandbox",
         "AWS (EC2, ECR, SSM, Caddy)",
         "GitHub Actions CI/CD",
+        "Prometheus / Grafana",
         "OpenAI, Claude & Gemini APIs",
         "MCP SDK",
       ],
@@ -475,6 +478,7 @@ const portfolioVi = {
         "Vitest",
         "React Testing Library",
         "Playwright E2E",
+        "k6",
         "JaCoCo",
         "Postman",
       ],
@@ -602,6 +606,118 @@ export const projects: Project[] = [
         title: "What I Learned",
         body: [
           "Shipping an AI engineering platform to production taught me that deterministic AST context, isolated sandbox verification, strict JSON schemas, and proxy/WAF hardening matter far more than prompt tuning alone.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "technest",
+    title: "TechNest",
+    subtitle: "High-Concurrency Tech E-Commerce Platform",
+    type: "Personal Full-Stack & Concurrency Project",
+    meta: "Live on Vercel & Render, Redis Lua gate, -81.8% median latency in k6",
+    summary:
+      "Full-stack tech storefront built with Spring Boot 4 and Next.js 16 featuring a two-layer Redis Lua + PostgreSQL flash-sale defense, real-time SSE stock updates, Vietnamese full-text search, VNPay sandbox payments, and admin analytics.",
+    decision:
+      "Offload sold-out flash-sale rejections to an atomic Redis Lua gate before acquiring a HikariCP connection, backed by PostgreSQL conditional SQL updates, deterministic lock ordering, and CHECK constraints.",
+    evidence:
+      "Live at tech-nest-beige.vercel.app; 282 automated tests (146 Testcontainers backend, 133 Vitest, 3 Playwright E2E) and k6 500-VU rush benchmark cutting median latency 81.8% (730.45ms to 132.64ms) with 0 oversells and 0 5xx.",
+    image: "/projects/technest-home.png",
+    imageAlt: "TechNest storefront homepage with Deep Pine hero and live flash sale showcase",
+    imageWidth: 1440,
+    imageHeight: 1050,
+    gallery: [
+      {
+        src: "/projects/technest-home.png",
+        alt: "TechNest storefront home page displaying hero showcase, policy cards, and active flash sale",
+        label: "Storefront Home",
+        caption: "Nordic Pine & Mist storefront featuring live flash sale countdowns and curated hardware showcases.",
+        width: 1440,
+        height: 1050,
+      },
+      {
+        src: "/projects/technest-catalog.png",
+        alt: "TechNest catalog page with brand filters, price presets, and 50 hardware products",
+        label: "Catalog & Filters",
+        caption: "Faceted product catalog with brand checkboxes, price range presets, and Vietnamese FTS search.",
+        width: 1440,
+        height: 1050,
+      },
+      {
+        src: "/projects/technest-detail.png",
+        alt: "TechNest product detail page showing variant picker and real-time SSE flash sale box",
+        label: "Product & Flash Sale",
+        caption: "Stock-aware variant selector paired with the real-time SSE flash sale purchase box and slot meter.",
+        width: 1440,
+        height: 1050,
+      },
+      {
+        src: "/projects/technest-admin.png",
+        alt: "TechNest admin dashboard displaying delivered revenue chart, top SKUs, and low-stock alerts",
+        label: "Admin Dashboard",
+        caption: "Operations console with daily/monthly delivered revenue charts, top-selling variants, and low-stock alerts.",
+        width: 1440,
+        height: 1050,
+      },
+    ],
+    technologies: [
+      "Java 21",
+      "Spring Boot 4",
+      "Next.js 16",
+      "TypeScript",
+      "PostgreSQL 16",
+      "Redis 7",
+      "Flyway",
+      "OpenAPI",
+      "Prometheus & Grafana",
+      "Testcontainers",
+      "Vitest",
+      "Playwright",
+      "k6",
+      "Docker",
+    ],
+    links: [
+      { label: "Live App", href: "https://tech-nest-beige.vercel.app/" },
+      { label: "GitHub Repository", href: "https://github.com/congy1344/TechNest" },
+    ],
+    quickFacts: {
+      role: "Solo Full-Stack & Performance Engineer",
+      timeline: "Personal Build (2026)",
+      team: "Solo",
+      impact: "0 oversells in 500-VU k6 rush, -81.8% median latency, 282 CI tests",
+    },
+    sections: [
+      {
+        title: "Overview",
+        body: [
+          "TechNest is a full-stack e-commerce platform for laptops, phones, and accessories engineered around predictable correctness under flash-sale burst traffic.",
+          "It spans accent-insensitive Vietnamese search, guest-to-user cart merging, VNPay sandbox payment integration with automatic 15-minute expiry restocking, real-time SSE slot updates, verified-purchase reviews, and an operations admin console.",
+        ],
+      },
+      {
+        title: "Architecture & Key Decisions",
+        body: [
+          "A Spring Boot 4 REST API backs a Next.js 16 App Router storefront deployed on Vercel using same-origin /api/* and SSE rewrites with a typed OpenAPI client.",
+          "To prevent connection-pool exhaustion during flash-sale spikes without sacrificing database invariants, contention handling is split into two layers:",
+        ],
+        bullets: [
+          "Two-layer flash-sale defense: An atomic Redis Lua gate (flash_sale_reserve.lua) short-circuits sold-out and per-user over-limit requests at HTTP 409 before opening a JDBC transaction, backed by authoritative PostgreSQL conditional SQL updates, deterministic lock ordering, CHECK (sold <= quota), and graceful fallback if Redis is down",
+          "Real-time SSE & Vietnamese search: Live remaining-slot updates stream to the storefront via Server-Sent Events, while catalog queries use PostgreSQL unaccent + tsvector GIN indexing alongside JSONB attribute facets",
+          "Idempotent orders & VNPay IPN: Checkout enforces clientRequestId idempotency, row-locked HMAC-SHA512 VNPay IPN verification, and scheduled expiry cancellation restoring both DB stock and Redis Lua counters",
+          "Security & auth: 15-minute JWT access tokens, httpOnly refresh-token rotation with family revocation on replay, and distributed Redis login rate limiting",
+        ],
+      },
+      {
+        title: "Benchmarks & Automated Verification",
+        body: [
+          "A/B k6 load testing on identical packaged JARs simulating 500 distinct users racing for 100 flash-sale slots confirmed 100 created orders (201), 400 conflict rejections (409), and 0 server errors (5xx), while the Redis Lua gate cut average latency by 64.4% (684.19ms to 243.43ms), median latency by 81.8% (730.45ms to 132.64ms), and rush duration by 15.4% (1.3s to 1.1s, p95 783.50ms).",
+          "Automated verification comprises 146 backend JUnit 5/Testcontainers tests (PostgreSQL + Redis), 133 Vitest unit/component tests across 22 files, and 3 Playwright E2E flows, monitored with Micrometer, Prometheus, and a pre-provisioned Grafana dashboard.",
+        ],
+      },
+      {
+        title: "What I Learned",
+        body: [
+          "Separating fast rejection in Redis Lua from durable conditional invariants in PostgreSQL eliminates HikariCP saturation under rush traffic while keeping database state strictly authoritative on rollbacks and cancellations.",
         ],
       },
     ],
@@ -792,6 +908,85 @@ const projectsVi: Project[] = [
   },
   {
     ...projects[1],
+    subtitle: "Nền tảng Thương mại Điện tử Chịu tải cao",
+    type: "Dự án Cá nhân Full-Stack & Concurrency",
+    meta: "Live trên Vercel & Render, Redis Lua gate, giảm 81,8% độ trễ median (k6)",
+    summary:
+      "Website bán lẻ công nghệ full-stack xây dựng bằng Spring Boot 4 và Next.js 16 với cơ chế chống oversell 2 lớp (Redis Lua + PostgreSQL), cập nhật tồn flash sale qua SSE, tìm kiếm tiếng Việt không dấu, thanh toán VNPay sandbox và trang quản trị.",
+    decision:
+      "Chặn sớm các yêu cầu hết suất tại tầng Redis Lua trước khi mở transaction JDBC và HikariCP, kết hợp khóa cập nhật SQL có điều kiện, thứ tự khóa cố định và ràng buộc CHECK dưới PostgreSQL.",
+    evidence:
+      "Live tại tech-nest-beige.vercel.app; 282 kiểm thử tự động (146 Testcontainers backend, 133 Vitest, 3 Playwright E2E) và bài đo tải k6 500 VU / 100 suất giảm 81,8% độ trễ median (730,45ms xuống 132,64ms) với 0 oversell và 0 lỗi 5xx.",
+    gallery: [
+      {
+        ...projects[1].gallery[0],
+        label: "Trang chủ",
+        caption: "Giao diện Nordic Pine & Mist với khu vực giới thiệu sản phẩm nổi bật và block Flash Sale đang diễn ra.",
+      },
+      {
+        ...projects[1].gallery[1],
+        label: "Danh mục & Bộ lọc",
+        caption: "Danh mục 50 sản phẩm công nghệ hỗ trợ lọc theo hãng, khoảng giá và tìm kiếm toàn văn tiếng Việt.",
+      },
+      {
+        ...projects[1].gallery[2],
+        label: "Chi tiết & Flash Sale",
+        caption: "Bộ chọn biến thể theo tồn kho đi kèm hộp mua Flash Sale cập nhật số suất theo thời gian thực qua SSE.",
+      },
+      {
+        ...projects[1].gallery[3],
+        label: "Bảng điều khiển Admin",
+        caption: "Trang quản trị theo dõi doanh thu giao thành công theo ngày/tháng, top biến thể bán chạy và cảnh báo tồn thấp.",
+      },
+    ],
+    links: [
+      { label: "Xem trang live", href: "https://tech-nest-beige.vercel.app/" },
+      { label: "Mã nguồn GitHub", href: "https://github.com/congy1344/TechNest" },
+    ],
+    quickFacts: {
+      role: "Kỹ sư Full-Stack & Hiệu năng (Solo)",
+      timeline: "Dự án cá nhân (2026)",
+      team: "Cá nhân",
+      impact: "0 oversell khi k6 500 VU, giảm 81,8% độ trễ median, 282 test CI",
+    },
+    sections: [
+      {
+        title: "Tổng quan",
+        body: [
+          "TechNest là nền tảng thương mại điện tử thiết bị công nghệ được thiết kế tập trung vào tính đúng đắn tuyệt đối và khả năng chịu tải khi mở bán Flash Sale đồng thời.",
+          "Hệ thống bao gồm tìm kiếm tiếng Việt không dấu, gộp giỏ hàng khách vãng lai khi đăng nhập, thanh toán VNPay sandbox kèm tự động hoàn tồn sau 15 phút quá hạn, cập nhật số suất real-time qua SSE, đánh giá sau mua hàng và cổng quản trị.",
+        ],
+      },
+      {
+        title: "Kiến trúc & Quyết định kỹ thuật",
+        body: [
+          "Backend Spring Boot 4 cung cấp REST API cho frontend Next.js 16 triển khai trên Vercel thông qua rewrite same-origin /api/* và luồng SSE với client sinh kiểu từ OpenAPI.",
+          "Để vừa không làm nghẽn connection pool khi có lượng truy cập đột biến vừa bảo toàn dữ liệu ở CSDL, luồng giữ hàng được tách thành hai lớp:",
+        ],
+        bullets: [
+          "Chống oversell 2 lớp: Script Lua nguyên tử trên Redis (flash_sale_reserve.lua) loại sớm các yêu cầu hết suất hoặc vượt giới hạn mỗi khách (HTTP 409) trước khi mở JDBC transaction, sau đó PostgreSQL xác nhận lại bằng câu UPDATE có điều kiện, thứ tự khóa nhất quán, CHECK (sold <= quota) và tự fallback an toàn nếu Redis mất kết nối",
+          "SSE real-time & Tìm kiếm tiếng Việt: Đẩy số suất còn lại tức thì tới giao diện qua Server-Sent Events; tìm kiếm catalog dùng PostgreSQL unaccent + tsvector GIN và lọc thuộc tính kỹ thuật JSONB",
+          "Đặt hàng idempotent & VNPay IPN: Kiểm soát trùng lặp bằng clientRequestId, ký xác thực HMAC-SHA512 và khóa dòng khi xử lý callback IPN, kèm job hủy đơn quá hạn trả tồn đồng thời cả PostgreSQL lẫn Redis",
+          "Xác thực & Chống brute-force: JWT access token 15 phút, refresh token httpOnly luân phiên có phát hiện dùng lại thu hồi cả chuỗi phiên và giới hạn tốc độ đăng nhập phân tán bằng Redis",
+        ],
+      },
+      {
+        title: "Đo tải Benchmark & Kiểm thử tự động",
+        body: [
+          "Thử nghiệm A/B bằng k6 trên cùng bản build JAR với 500 người dùng giả lập cùng lúc tranh 100 suất Flash Sale ghi nhận chính xác 100 đơn tạo thành công (201), 400 từ chối hết suất (409) và 0 lỗi 5xx; lớp Redis Lua giúp giảm 64,4% độ trễ trung bình (684,19ms xuống 243,43ms), giảm 81,8% độ trễ trung vị (730,45ms xuống 132,64ms) và rút ngắn 15,4% thời gian xử lý đợt cao điểm (1,3s xuống 1,1s, p95 đạt 783,50ms).",
+          "Bộ kiểm thử tự động gồm 146 test backend JUnit 5/Testcontainers (PostgreSQL + Redis thật), 133 test frontend Vitest trên 22 file và 3 kịch bản Playwright E2E, tích hợp giám sát Micrometer, Prometheus và Grafana.",
+        ],
+      },
+      {
+        title: "Bài học rút ra",
+        body: [
+          "Tách lớp từ chối nhanh bằng Redis Lua khỏi lớp chốt giao dịch bền vững bằng PostgreSQL giúp tránh cạn kiệt HikariCP khi lưu lượng tăng vọt mà vẫn giữ dữ liệu trong CSDL hoàn toàn nhất quán khi hoàn tác hoặc hủy đơn.",
+        ],
+      },
+    ],
+  },
+  {
+    ...projects[2],
     subtitle: "Tổng hợp việc làm IT, So khớp CV ngữ nghĩa & MCP Server",
     type: "Dự án Cá nhân Full-Stack & AI",
     meta: "Live trên Vercel & Render, tìm kiếm pgvector HNSW, MCP server",

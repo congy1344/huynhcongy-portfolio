@@ -77,7 +77,7 @@ export function CommandPalette() {
         group: "Navigate",
         label: copy.sections.projectsTitle,
         hint: copy.quickMenu.sectionHint,
-        keywords: "projects portfolio work greytest jobradar du an",
+        keywords: "projects portfolio work greytest technest jobradar du an",
         icon: "folder",
         perform: () => closeAndNavigate("/#projects"),
       },

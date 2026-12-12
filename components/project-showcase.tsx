@@ -7,7 +7,7 @@ import { useLanguage } from "@/components/language-provider";
 import { getProjectsContent, uiCopy } from "@/data/portfolio";
 
 /**
- * Clean localized project list displaying GreyTest and JobRadar VN.
+ * Clean localized project list displaying GreyTest, TechNest, and JobRadar VN.
  */
 export function ProjectShowcase() {
   const { lang } = useLanguage();
