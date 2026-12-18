@@ -4,6 +4,7 @@ import {
   EnvelopeSimple,
   FilePdf,
   GithubLogo,
+  LinkedinLogo,
   MapPin,
   Phone,
 } from "@phosphor-icons/react";
@@ -31,6 +32,17 @@ export function RailSocialLinks() {
           className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#11151c] text-[#94a3b8] transition-colors duration-200 hover:border-white/25 hover:text-[#f1f5f9] active:scale-[0.96]"
         >
           <GithubLogo size={18} />
+        </a>
+
+        <a
+          href={localized.person.linkedin}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="LinkedIn"
+          title="LinkedIn (huynh-cong-y)"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#11151c] text-[#94a3b8] transition-colors duration-200 hover:border-white/25 hover:text-[#f1f5f9] active:scale-[0.96]"
+        >
+          <LinkedinLogo size={18} />
         </a>
 
         <a
@@ -111,6 +123,16 @@ export function ContactActionCluster() {
         >
           <GithubLogo size={16} />
           <span>{copy.github}</span>
+        </a>
+
+        <a
+          href={localized.person.linkedin}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#11151c] px-4 py-2.5 text-sm font-medium text-[#f1f5f9] transition-colors duration-200 hover:border-white/25 active:scale-[0.98] whitespace-nowrap"
+        >
+          <LinkedinLogo size={16} />
+          <span>{copy.linkedin}</span>
         </a>
 
         <a

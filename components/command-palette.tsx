@@ -13,6 +13,7 @@ import {
   FilePdf,
   FolderOpen,
   GithubLogo,
+  LinkedinLogo,
   MagnifyingGlass,
   User,
   X,
@@ -27,7 +28,7 @@ type CommandAction = {
   label: string;
   hint: string;
   keywords: string;
-  icon: "user" | "briefcase" | "code" | "folder" | "pdf" | "github" | "copy" | "mail";
+  icon: "user" | "briefcase" | "code" | "folder" | "pdf" | "github" | "linkedin" | "copy" | "mail";
   perform: () => void;
 };
 
@@ -157,6 +158,18 @@ export function CommandPalette() {
           window.open(localizedPortfolio.person.github, "_blank", "noopener,noreferrer");
         },
       },
+      {
+        id: "open-linkedin",
+        group: "Connect & Assets",
+        label: copy.quickMenu.linkedinLabel,
+        hint: "in/huynh-cong-y",
+        keywords: "linkedin profile connect network mang luoi",
+        icon: "linkedin",
+        perform: () => {
+          setOpen(false);
+          window.open(localizedPortfolio.person.linkedin, "_blank", "noopener,noreferrer");
+        },
+      },
     ];
 
     return [...projectActions, ...sectionActions, ...utilityActions];
@@ -230,6 +243,8 @@ export function CommandPalette() {
         return <FilePdf size={16} />;
       case "github":
         return <GithubLogo size={16} />;
+      case "linkedin":
+        return <LinkedinLogo size={16} />;
       case "copy":
         return copiedNotice ? <Check size={16} className="text-[#2dd4bf]" /> : <Copy size={16} />;
       case "mail":

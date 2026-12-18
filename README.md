@@ -50,7 +50,7 @@ IT job aggregator, semantic CV matcher, and MCP server aggregating Vietnamese in
 - **Obsidian split-pane dark layout** with a sticky desktop navigation rail and responsive mobile header
 - **Bilingual EN / VI toggle** persisted via `localStorage` across routes
 - **Statically generated case studies** (`/projects/[slug]`) with quick facts and interactive multi-screen screenshot galleries (keyboard arrow navigation + thumbnail tabs)
-- **Global Quick Menu** (command palette) opened via the Quick Menu trigger button to jump to sections, case studies, resume PDF, email copy, or GitHub
+- **Global Quick Menu** (command palette) opened via the Quick Menu trigger button to jump to sections, case studies, resume PDF, email copy, GitHub, or LinkedIn
 - **One-click email copy** and **ATS-friendly PDF resume download** (`public/resume.pdf`)
 - **Accessible navigation** (skip link, semantic landmarks) and reduced-motion support
 
@@ -111,5 +111,6 @@ Every push to `main` triggers a new Vercel deployment.
 ## Contact
 
 - **Portfolio:** [https://huynhcongy-portfolio.vercel.app/](https://huynhcongy-portfolio.vercel.app/)
+- **LinkedIn:** [https://www.linkedin.com/in/huynh-cong-y](https://www.linkedin.com/in/huynh-cong-y)
 - **GitHub:** [https://github.com/congy1344](https://github.com/congy1344)
 - **Email:** huynhcongy2004@gmail.com

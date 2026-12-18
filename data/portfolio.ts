@@ -75,6 +75,7 @@ export const uiCopy: Record<
       copyEmail: string;
       copiedEmail: string;
       github: string;
+      linkedin: string;
       returnHome: string;
       openMenu: string;
       closeMenu: string;
@@ -113,6 +114,7 @@ export const uiCopy: Record<
       copyEmailLabel: string;
       copiedNotice: string;
       githubLabel: string;
+      linkedinLabel: string;
       footerLeft: string;
       footerRight: string;
     };
@@ -141,6 +143,7 @@ export const uiCopy: Record<
       copyEmail: "Copy email",
       copiedEmail: "Copied email",
       github: "GitHub",
+      linkedin: "LinkedIn",
       returnHome: "Return home",
       openMenu: "Open navigation menu",
       closeMenu: "Close navigation menu",
@@ -172,7 +175,7 @@ export const uiCopy: Record<
     },
     quickMenu: {
       dialogLabel: "Quick Menu",
-      placeholder: "Jump to project, section, resume, or GitHub...",
+      placeholder: "Jump to project, section, resume, GitHub, or LinkedIn...",
       emptyPrefix: "No matching item found for",
       sectionHint: "Section",
       caseStudyHint: "Case Study",
@@ -181,6 +184,7 @@ export const uiCopy: Record<
       copyEmailLabel: "Copy Email",
       copiedNotice: "Email copied to clipboard",
       githubLabel: "Open GitHub Profile",
+      linkedinLabel: "Open LinkedIn Profile",
       footerLeft: "Arrow keys to navigate, Enter to select",
       footerRight: "Esc to close",
     },
@@ -208,6 +212,7 @@ export const uiCopy: Record<
       copyEmail: "Sao chép email",
       copiedEmail: "Đã sao chép",
       github: "GitHub",
+      linkedin: "LinkedIn",
       returnHome: "Về trang chủ",
       openMenu: "Mở menu điều hướng",
       closeMenu: "Đóng menu điều hướng",
@@ -239,7 +244,7 @@ export const uiCopy: Record<
     },
     quickMenu: {
       dialogLabel: "Menu nhanh",
-      placeholder: "Tìm dự án, mục nội dung, CV hoặc GitHub...",
+      placeholder: "Tìm dự án, mục nội dung, CV, GitHub hoặc LinkedIn...",
       emptyPrefix: "Không tìm thấy kết quả cho",
       sectionHint: "Mục",
       caseStudyHint: "Chi tiết dự án",
@@ -248,6 +253,7 @@ export const uiCopy: Record<
       copyEmailLabel: "Sao chép Email",
       copiedNotice: "Đã sao chép email vào clipboard",
       githubLabel: "Mở trang GitHub",
+      linkedinLabel: "Mở trang LinkedIn",
       footerLeft: "Dùng phím mũi tên để chọn, Enter để mở",
       footerRight: "Esc để đóng",
     },
@@ -272,6 +278,7 @@ export const portfolio = {
     email: "huynhcongy2004@gmail.com",
     phone: "0766 923 478",
     github: "https://github.com/congy1344",
+    linkedin: "https://www.linkedin.com/in/huynh-cong-y",
     portfolioUrl: "https://huynhcongy-portfolio.vercel.app/",
     resume: "/resume.pdf",
   },
@@ -381,7 +388,7 @@ const portfolioVi = {
     role: "Kỹ sư Phần mềm Full-Stack",
     headline: "Xây dựng hệ thống full-stack từ kiến trúc đến vận hành thực tế.",
     subtext:
-      "Cử nhân Kỹ thuật Phần mềm (đã hoàn thành toàn bộ chương trình học, đang chờ xét tốt nghiệp), phát triển backend Java Spring Boot, ứng dụng TypeScript/Next.js, triển khai AWS và kiểm thử tự động.",
+      "Kỹ sư Kỹ thuật Phần mềm (đã hoàn thành toàn bộ chương trình học, đang chờ xét tốt nghiệp), phát triển backend Java Spring Boot, ứng dụng TypeScript/Next.js, triển khai AWS và kiểm thử tự động.",
     profile:
       "Đã hoàn thành toàn bộ chương trình ngành Kỹ thuật Phần mềm tại Đại học Công nghiệp TP. Hồ Chí Minh (IUH), đang chờ tốt nghiệp. Có kinh nghiệm thực tập doanh nghiệp trên hệ sinh thái gọi xe điện 3 phân hệ và thực chiến phát triển sản phẩm hoàn chỉnh với Java 17/21, Spring Boot 3/4, NestJS, TypeScript, React, Next.js, PostgreSQL (pgvector), Redis, Docker và triển khai AWS EC2/ECR.",
     availability: "Sẵn sàng cho các vị trí Fresher và Junior Software Engineer.",
@@ -624,7 +631,7 @@ export const projects: Project[] = [
     evidence:
       "Live at tech-nest-beige.vercel.app; 282 automated tests (146 Testcontainers backend, 133 Vitest, 3 Playwright E2E) and k6 500-VU rush benchmark cutting median latency 81.8% (730.45ms to 132.64ms) with 0 oversells and 0 5xx.",
     image: "/projects/technest-home.png",
-    imageAlt: "TechNest storefront homepage with Deep Pine hero and live flash sale showcase",
+    imageAlt: "TechNest Apple-inspired storefront homepage with frosted navigation, parchment hero, and product showcase",
     imageWidth: 1440,
     imageHeight: 1050,
     gallery: [
@@ -632,7 +639,7 @@ export const projects: Project[] = [
         src: "/projects/technest-home.png",
         alt: "TechNest storefront home page displaying hero showcase, policy cards, and active flash sale",
         label: "Storefront Home",
-        caption: "Nordic Pine & Mist storefront featuring live flash sale countdowns and curated hardware showcases.",
+        caption: "Apple Store-inspired gallery storefront featuring frosted navigation, alternating light/black bands, and curated hardware showcases.",
         width: 1440,
         height: 1050,
       },
@@ -926,7 +933,7 @@ const projectsVi: Project[] = [
       {
         ...projects[1].gallery[0],
         label: "Trang chủ",
-        caption: "Giao diện Nordic Pine & Mist với khu vực giới thiệu sản phẩm nổi bật và block Flash Sale đang diễn ra.",
+        caption: "Giao diện lấy cảm hứng Apple Store Online với thanh điều hướng kính mờ, bố cục sáng–tối xen kẽ và khu vực sản phẩm nổi bật.",
       },
       {
         ...projects[1].gallery[1],

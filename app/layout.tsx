@@ -19,11 +19,11 @@ const mono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Huỳnh Công Ý | Software Engineer Portfolio",
   description:
-    "Software Engineering student building Java Spring Boot backends, TypeScript web apps, AI workflows, and automated test suites.",
+    "Software Engineering graduate building Java Spring Boot backends, TypeScript web apps, AI workflows, and automated test suites.",
   openGraph: {
     title: "Huỳnh Công Ý | Software Engineer Portfolio",
     description:
-      "Full-stack engineering and QA portfolio featuring GreyTest AI QA Agent and JobRadar VN.",
+      "Full-stack engineering and QA portfolio featuring GreyTest, TechNest, and JobRadar VN.",
     type: "website",
   },
 };
