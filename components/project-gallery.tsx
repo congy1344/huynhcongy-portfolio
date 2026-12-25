@@ -14,6 +14,7 @@ export function ProjectGallery({ items }: { items: ProjectMedia[] }) {
   if (items.length === 0) return null;
 
   const active = items[activeIndex] ?? items[0];
+  const isPortrait = active.height > active.width;
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     if (items.length <= 1) return;
@@ -31,23 +32,42 @@ export function ProjectGallery({ items }: { items: ProjectMedia[] }) {
       onKeyDown={handleKeyDown}
       tabIndex={0}
       aria-label="Project screenshot gallery"
-      className="space-y-4 focus:outline-none"
+      className="space-y-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2dd4bf]/70 focus-visible:rounded-xl"
     >
       <div className="overflow-hidden rounded-xl border border-white/10 bg-[#11151c] p-2">
-        <div
-          className="relative w-full overflow-hidden rounded-lg border border-white/8 bg-[#0a0c10]"
-          style={{ aspectRatio: `${active.width} / ${active.height}` }}
-        >
-          <Image
-            key={active.src}
-            src={active.src}
-            alt={active.alt}
-            fill
-            priority
-            sizes="(max-width: 1152px) 100vw, 1120px"
-            className="object-cover object-top"
-          />
-        </div>
+        {isPortrait ? (
+          <div className="flex justify-center rounded-lg border border-white/8 bg-[#0a0c10] px-4 py-4">
+            <div
+              className="relative w-full max-w-[300px] overflow-hidden rounded-xl border border-white/10 bg-[#0a0c10] shadow-2xl"
+              style={{ aspectRatio: `${active.width} / ${active.height}` }}
+            >
+              <Image
+                key={active.src}
+                src={active.src}
+                alt={active.alt}
+                fill
+                priority
+                sizes="300px"
+                className="object-contain"
+              />
+            </div>
+          </div>
+        ) : (
+          <div
+            className="relative w-full overflow-hidden rounded-lg border border-white/8 bg-[#0a0c10]"
+            style={{ aspectRatio: `${active.width} / ${active.height}` }}
+          >
+            <Image
+              key={active.src}
+              src={active.src}
+              alt={active.alt}
+              fill
+              priority
+              sizes="(max-width: 1152px) 100vw, 1120px"
+              className="object-cover object-top"
+            />
+          </div>
+        )}
 
         <div className="flex flex-col justify-between gap-2 px-2 pt-3 pb-1 sm:flex-row sm:items-center">
           <p className="text-xs leading-relaxed text-[#cbd5e1]">{active.caption}</p>
@@ -66,11 +86,14 @@ export function ProjectGallery({ items }: { items: ProjectMedia[] }) {
               ? "grid-cols-2"
               : items.length === 3
                 ? "grid-cols-1 sm:grid-cols-3"
-                : "grid-cols-2 sm:grid-cols-4"
+                : items.length === 5
+                  ? "grid-cols-2 sm:grid-cols-5"
+                  : "grid-cols-2 sm:grid-cols-4"
           }`}
         >
           {items.map((item, idx) => {
             const isSelected = idx === activeIndex;
+            const thumbPortrait = item.height > item.width;
             return (
               <button
                 key={item.src}
@@ -78,22 +101,19 @@ export function ProjectGallery({ items }: { items: ProjectMedia[] }) {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveIndex(idx)}
-                className={`group rounded-xl border p-2 text-left transition-colors ${
+                className={`group rounded-xl border p-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2dd4bf] ${
                   isSelected
                     ? "border-[#2dd4bf]/60 bg-[#161b24]"
                     : "border-white/8 bg-[#11151c] hover:border-white/25"
                 }`}
               >
-                <div
-                  className="relative w-full overflow-hidden rounded-md border border-white/8 bg-[#0a0c10]"
-                  style={{ aspectRatio: `${item.width} / ${item.height}` }}
-                >
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-white/8 bg-[#0a0c10]">
                   <Image
                     src={item.src}
                     alt={item.label}
                     fill
                     sizes="(max-width: 640px) 45vw, 240px"
-                    className="object-cover object-top"
+                    className={thumbPortrait ? "object-contain" : "object-cover object-top"}
                   />
                 </div>
                 <p

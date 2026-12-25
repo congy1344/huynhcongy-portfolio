@@ -161,7 +161,7 @@ export const uiCopy: Record<
       skillsSubtitle: "Technologies used across production builds, AWS infrastructure, and automated test suites.",
       contactTitle: "Let's build reliable software.",
       contactBody:
-        "Currently open to Fresher and Junior Software Engineering, Backend, or Full-Stack opportunities in Ho Chi Minh City or remote.",
+        "Currently open to Fresher and Junior Software Engineering, Backend, Frontend, Full-Stack, or QA opportunities in Ho Chi Minh City or remote.",
     },
     caseStudy: {
       role: "Role",
@@ -230,7 +230,7 @@ export const uiCopy: Record<
       skillsSubtitle: "Công nghệ áp dụng trong triển khai thực tế, hạ tầng AWS và kiểm thử tự động.",
       contactTitle: "Sẵn sàng đồng hành cùng đội ngũ kỹ thuật.",
       contactBody:
-        "Hiện đang tìm kiếm cơ hội Fresher hoặc Junior Software Engineer (Backend, Full-Stack) tại TP. Hồ Chí Minh hoặc làm việc từ xa.",
+        "Hiện đang tìm kiếm cơ hội Fresher hoặc Junior Software Engineer (Backend, Frontend, Full-Stack hoặc QA) tại TP. Hồ Chí Minh hoặc làm việc từ xa.",
     },
     caseStudy: {
       role: "Vai trò",
@@ -273,7 +273,7 @@ export const portfolio = {
       "Software Engineering graduate (completed coursework, awaiting graduation) building Java Spring Boot backends, TypeScript/Next.js apps, AWS deployments, and automated test suites.",
     profile:
       "Software Engineering graduate at Industrial University of Ho Chi Minh City (completed all coursework, awaiting graduation) with full-stack development experience across Java 17/21, Spring Boot 3/4, NestJS, TypeScript, React, Next.js, PostgreSQL (pgvector), Redis, Docker, and AWS EC2/ECR deployment. Experienced shipping end-to-end features, AI/MCP workflows, and automated test suites across backend, frontend, and production infrastructure.",
-    availability: "Open to Fresher and Junior Software Engineering roles.",
+    availability: "Open to Fresher and Junior Software Engineering (Backend, Frontend, Full-Stack, QA) roles.",
     location: "Ho Chi Minh City, Vietnam",
     email: "huynhcongy2004@gmail.com",
     phone: "0766 923 478",
@@ -347,6 +347,10 @@ export const portfolio = {
         "Tailwind CSS",
         "TanStack Query",
         "HTML5 / CSS3",
+        "Design Systems & Tokens",
+        "CSS Grid / Flexbox / Container Queries",
+        "Motion & Micro-Interactions",
+        "WCAG & Keyboard Accessibility",
         "Responsive & Accessible UI",
       ],
     },
@@ -391,7 +395,7 @@ const portfolioVi = {
       "Kỹ sư Kỹ thuật Phần mềm (đã hoàn thành toàn bộ chương trình học, đang chờ xét tốt nghiệp), phát triển backend Java Spring Boot, ứng dụng TypeScript/Next.js, triển khai AWS và kiểm thử tự động.",
     profile:
       "Đã hoàn thành toàn bộ chương trình ngành Kỹ thuật Phần mềm tại Đại học Công nghiệp TP. Hồ Chí Minh (IUH), đang chờ tốt nghiệp. Có kinh nghiệm thực tập doanh nghiệp trên hệ sinh thái gọi xe điện 3 phân hệ và thực chiến phát triển sản phẩm hoàn chỉnh với Java 17/21, Spring Boot 3/4, NestJS, TypeScript, React, Next.js, PostgreSQL (pgvector), Redis, Docker và triển khai AWS EC2/ECR.",
-    availability: "Sẵn sàng cho các vị trí Fresher và Junior Software Engineer.",
+    availability: "Sẵn sàng cho các vị trí Fresher và Junior Software Engineer (Backend, Frontend, Full-Stack, QA).",
     location: "TP. Hồ Chí Minh, Việt Nam",
   },
   experience: [
@@ -459,6 +463,10 @@ const portfolioVi = {
         "Tailwind CSS",
         "TanStack Query",
         "HTML5 / CSS3",
+        "Design System & Token",
+        "CSS Grid / Flexbox / Container Queries",
+        "Motion & Micro-Interactions",
+        "WCAG & Khả năng truy cập bàn phím",
         "Responsive & Accessible UI",
       ],
     },
@@ -603,6 +611,17 @@ export const projects: Project[] = [
         ],
       },
       {
+        title: "Frontend & UI Engineering",
+        body: [
+          "Beyond the Spring Boot backend, I led the React 18, TypeScript, Tailwind CSS, and MUI workspace redesign to keep complex static-analysis, test-case, and coverage data scannable for engineers.",
+        ],
+        bullets: [
+          "Structured split project navigation connecting ingested source modules, Business Rules, Test Cases, and generated Unit Tests without losing context",
+          "Built a method-indexed Unit Test file-tree explorer paired with a syntax-highlighted code viewer (rehype-highlight) for fast inspection",
+          "Added live AI batch generation progress feedback, JaCoCo Service-level coverage visualizers, and quota/billing screens backed by 539 passing Vitest frontend test runs",
+        ],
+      },
+      {
         title: "Evaluation & Results",
         body: [
           "In benchmark experiments documented in our thesis across 5 open-source Spring Boot projects (Spring-boot-Banking, course-registration, library-management, car-rental-project, and newbee-mall), GreyTest achieved 100% Requirement Coverage across 20 runs, 91.66%-98.36% generated Unit Test pass rate, and 92.16%-98.64% mutation score.",
@@ -667,6 +686,14 @@ export const projects: Project[] = [
         width: 1440,
         height: 1050,
       },
+      {
+        src: "/projects/technest-mobile.png",
+        alt: "TechNest mobile storefront view at 390x844 viewport with responsive header, hero, and featured product card",
+        label: "Mobile View",
+        caption: "Mobile-first storefront layout at 390×844 featuring compact header actions, balanced hero typography, and live pricing.",
+        width: 390,
+        height: 844,
+      },
     ],
     technologies: [
       "Java 21",
@@ -715,6 +742,17 @@ export const projects: Project[] = [
           "Real-time SSE & Vietnamese search: Live remaining-slot updates stream to the storefront via Server-Sent Events, while catalog queries use PostgreSQL unaccent + tsvector GIN indexing alongside JSONB attribute facets",
           "Idempotent orders & VNPay IPN: Checkout enforces clientRequestId idempotency, row-locked HMAC-SHA512 VNPay IPN verification, and scheduled expiry cancellation restoring both DB stock and Redis Lua counters",
           "Security & auth: 15-minute JWT access tokens, httpOnly refresh-token rotation with family revocation on replay, and distributed Redis login rate limiting",
+        ],
+      },
+      {
+        title: "Frontend & UI Engineering",
+        body: [
+          "The storefront pairs an Apple Store-inspired light/dark Design System with responsive mobile-first layouts and accessible interactive flows so shoppers stay oriented during high-traffic flash sales.",
+        ],
+        bullets: [
+          "Design System & tokens: Built light/dark theming with next-themes and Tailwind CSS v4 tokens, tabular numeric pricing (tnum), and prefers-reduced-motion compliance",
+          "Accessible interactive UI: Composed Base UI and shadcn primitives for the slide-over cart drawer, cmdk command palette, stock-aware variant picker, product gallery, modals/sheets, and react-hook-form + zod checkout forms",
+          "Motion & resilient loading UX: Applied motion transitions, View Transitions, live SSE stock meters, and delayed cold-start recovery banners (SlowLoadHint + WakeUpNotice), verified by 133 Vitest and 3 Playwright E2E checks",
         ],
       },
       {
@@ -767,6 +805,14 @@ export const projects: Project[] = [
         width: 1024,
         height: 640,
       },
+      {
+        src: "/projects/jobradar-mobile.png",
+        alt: "JobRadar VN mobile layout at 390x844 viewport with collapsible filter trigger, AI banner, and job cards",
+        label: "Mobile View",
+        caption: "Responsive 390×844 layout built in pure CSS with a collapsible filter drawer, AI CV banner, and live job cards.",
+        width: 390,
+        height: 844,
+      },
     ],
     technologies: [
       "Java 21",
@@ -810,6 +856,17 @@ export const projects: Project[] = [
           "PDFBox extracts CV text on upload with resource-exhaustion hardening; Voyage and Gemini embeddings rank matches inside a REPEATABLE_READ read-only transaction",
           "On-demand LLM (Claude and Gemini with automatic 503 model fallback) coaching runs outside database transactions and checks CV ID + upload timestamp before caching JSONB explanations",
           "Standalone TypeScript MCP server (search_jobs and match_cv) validated with Zod over stdio against the public and JWT-authenticated REST APIs",
+        ],
+      },
+      {
+        title: "Frontend & UI Engineering",
+        body: [
+          "The frontend was intentionally built with zero CSS or UI frameworks — pure Semantic HTML5 and hand-crafted CSS — to showcase core layout, responsive, and accessibility fundamentals directly in the browser.",
+        ],
+        bullets: [
+          "Layout & responsive system: Glassmorphic cards, CSS Grid Bento detail view, @container queries for adaptive filter controls, and a CSS-only collapsible mobile filter drawer verified at 375px viewport by Playwright",
+          "Accessibility & polish: 44px minimum touch targets, clear :focus-visible outlines, skip-to-content navigation, URL-synchronized filters, and respect for prefers-reduced-motion / prefers-reduced-transparency",
+          "Resilient loading UX: Delayed cold-start recovery banner (SlowLoadHint) paired with auto-retrying WakeUpNotice and skeleton states for Render Free wake-ups",
         ],
       },
       {
@@ -903,6 +960,17 @@ const projectsVi: Project[] = [
         ],
       },
       {
+        title: "Kỹ thuật Giao diện & Trải nghiệm Frontend",
+        body: [
+          "Song song với backend Spring Boot, tôi chủ trì thiết kế lại giao diện React 18, TypeScript, Tailwind CSS và MUI để dữ liệu phân tích tĩnh, Test Case và độ phủ dễ theo dõi.",
+        ],
+        bullets: [
+          "Điều hướng workspace tách biệt, liên kết xuyên suốt từ mã nguồn, Business Rule, Test Case đến Unit Test sinh ra mà không mất ngữ cảnh",
+          "Xây dựng cây thư mục Unit Test theo từng method kết hợp trình xem mã tô màu cú pháp (rehype-highlight) giúp rà soát nhanh",
+          "Hiển thị tiến trình sinh AI theo batch trực tiếp, biểu đồ JaCoCo cấp Service và màn hình gói dịch vụ/thanh toán, kiểm chứng qua 539 lượt test frontend Vitest đạt",
+        ],
+      },
+      {
         title: "Đánh giá & Kết quả",
         body: [
           "Kết quả thực nghiệm ghi nhận trong khóa luận trên 5 dự án Spring Boot mã nguồn mở (Spring-boot-Banking, course-registration, library-management, car-rental-project và newbee-mall) đạt 100% Requirement Coverage qua 20 lượt chạy, tỷ lệ Unit Test đạt trung bình 91,66%-98,36% và mutation score 92,16%-98,64%.",
@@ -950,6 +1018,11 @@ const projectsVi: Project[] = [
         label: "Bảng điều khiển Admin",
         caption: "Trang quản trị theo dõi doanh thu giao thành công theo ngày/tháng, top biến thể bán chạy và cảnh báo tồn thấp.",
       },
+      {
+        ...projects[1].gallery[4],
+        label: "Giao diện Mobile",
+        caption: "Bố cục ưu tiên thiết bị di động (390×844) với thanh điều hướng gọn, tiêu đề cân đối và thẻ sản phẩm nổi bật hiển thị giá trực tiếp.",
+      },
     ],
     links: [
       { label: "Xem trang live", href: "https://tech-nest-beige.vercel.app/" },
@@ -982,6 +1055,17 @@ const projectsVi: Project[] = [
           "SSE real-time & Tìm kiếm tiếng Việt: Đẩy số suất còn lại tức thì tới giao diện qua Server-Sent Events; tìm kiếm catalog dùng PostgreSQL unaccent + tsvector GIN và lọc thuộc tính kỹ thuật JSONB",
           "Đặt hàng idempotent & VNPay IPN: Kiểm soát trùng lặp bằng clientRequestId, ký xác thực HMAC-SHA512 và khóa dòng khi xử lý callback IPN, kèm job hủy đơn quá hạn trả tồn đồng thời cả PostgreSQL lẫn Redis",
           "Xác thực & Chống brute-force: JWT access token 15 phút, refresh token httpOnly luân phiên có phát hiện dùng lại thu hồi cả chuỗi phiên và giới hạn tốc độ đăng nhập phân tán bằng Redis",
+        ],
+      },
+      {
+        title: "Kỹ thuật Giao diện & Trải nghiệm Frontend",
+        body: [
+          "Cửa hàng kết hợp Design System sáng/tối lấy cảm hứng từ Apple Store với bố cục responsive ưu tiên mobile và các luồng tương tác chuẩn accessibility để giữ trải nghiệm mượt mà khi Flash Sale đông truy cập.",
+        ],
+        bullets: [
+          "Design System & token: Chủ đề sáng/tối với next-themes và Tailwind CSS v4 tokens, căn số giá tiền thẳng cột (tnum) và tôn trọng prefers-reduced-motion",
+          "UI tương tác chuẩn truy cập: Dựng trên Base UI & shadcn gồm giỏ hàng dạng slide-over drawer, command palette (cmdk), bộ chọn biến thể theo tồn kho, gallery sản phẩm, modal/sheet và form checkout react-hook-form + zod",
+          "Animation & UX tải chậm: Kết hợp motion, View Transitions, thanh số suất SSE trực tiếp và thông báo đánh thức server có độ trễ (SlowLoadHint + WakeUpNotice), kiểm chứng bằng 133 test Vitest và 3 kịch bản Playwright E2E",
         ],
       },
       {
@@ -1023,6 +1107,11 @@ const projectsVi: Project[] = [
         label: "Chi tiết việc làm",
         caption: "Giao diện Bento chi tiết tin tuyển dụng hiển thị mức lương chuẩn hóa, cấp bậc, tọa độ và nguồn tin.",
       },
+      {
+        ...projects[2].gallery[2],
+        label: "Giao diện Mobile",
+        caption: "Bố cục mobile 390×844 viết bằng CSS thuần với ngăn lọc thu gọn, banner AI so khớp CV và danh sách việc làm live.",
+      },
     ],
     links: [
       { label: "Xem trang live", href: "https://job-radar-three-olive.vercel.app/" },
@@ -1053,6 +1142,17 @@ const projectsVi: Project[] = [
           "PDFBox trích xuất văn bản CV kèm giới hạn chống quá tải tài nguyên; embedding Voyage/Gemini xếp hạng qua truy vấn REPEATABLE_READ",
           "LLM coaching (Claude và Gemini tự động fallback khi gặp lỗi 503 quá tải) chạy ngoài DB transaction và kiểm tra ID + thời điểm upload CV trước khi lưu cache JSONB",
           "Xây dựng TypeScript MCP server độc lập (search_jobs và match_cv) kiểm chứng input bằng Zod qua stdio kết nối trực tiếp vào REST API",
+        ],
+      },
+      {
+        title: "Kỹ thuật Giao diện & Trải nghiệm Frontend",
+        body: [
+          "Frontend được chủ đích xây dựng không dùng CSS hay UI framework — hoàn toàn bằng Semantic HTML5 và CSS viết tay — để thể hiện nền tảng layout, responsive và accessibility.",
+        ],
+        bullets: [
+          "Hệ thống bố cục & responsive: Thẻ glassmorphism, trang chi tiết dạng Bento CSS Grid, @container query giúp bộ lọc tự thích ứng và ngăn lọc mobile thu gọn bằng CSS thuần được Playwright kiểm chứng ở màn hình 375px",
+          "Accessibility & độ chỉn chu: Vùng chạm tối thiểu 44px, viền :focus-visible rõ ràng, liên kết skip-to-content, bộ lọc đồng bộ URL và tôn trọng prefers-reduced-motion / prefers-reduced-transparency",
+          "UX xử lý tải chậm: Kết hợp thông báo khởi động lại server có độ trễ (SlowLoadHint), WakeUpNotice tự thử lại và skeleton state cho Render Free",
         ],
       },
       {
