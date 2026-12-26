@@ -52,7 +52,7 @@ export function HomeContent() {
                   href={data.person.resume}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center rounded-full bg-[#f1f5f9] px-5 py-2.5 text-sm font-semibold text-[#0a0c10] transition-colors duration-200 hover:bg-white active:scale-[0.98] whitespace-nowrap"
+                  className="inline-flex items-center justify-center rounded-full bg-[#f1f5f9] px-5 py-2.5 text-sm font-semibold text-[#0a0c10] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-white active:scale-[0.97] whitespace-nowrap"
                 >
                   {copy.actions.downloadResume}
                 </a>
@@ -132,7 +132,7 @@ export function HomeContent() {
                   {data.experience.map((job) => (
                     <article
                       key={`${job.company}-${job.period}`}
-                      className="rounded-xl border border-white/8 bg-[#11151c] p-6 transition-colors hover:border-white/20"
+                      className="editorial-card rounded-xl border border-white/8 bg-[#11151c] p-6"
                     >
                       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
                         <div>
@@ -246,10 +246,19 @@ export function HomeContent() {
               </RevealSection>
             </section>
 
-            {/* INLINE FOOTER */}
-            <footer className="mt-16 border-t border-white/8 pt-8 font-mono text-xs text-[#64748b]">
-              <p>
-                {data.person.name}, {data.person.location}
+            {/* EDITORIAL COLOPHON FOOTER */}
+            <footer className="mt-16 border-t border-white/8 pt-8">
+              <div className="flex flex-wrap items-baseline justify-between gap-3 font-mono text-xs text-[#64748b]">
+                <p>
+                  {data.person.name}, {data.person.location}
+                </p>
+                <p>{data.person.availability}</p>
+              </div>
+              <p
+                aria-hidden="true"
+                className="mt-6 select-none overflow-hidden text-[clamp(2.25rem,5.5vw,4.5rem)] font-semibold leading-[0.9] tracking-[-0.045em] text-white/[0.055]"
+              >
+                {data.person.name.toUpperCase()}
               </p>
             </footer>
           </main>

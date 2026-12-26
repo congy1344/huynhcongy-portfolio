@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 /**
- * Spring-animated viewport reveal wrapper that respects reduced-motion preferences.
+ * Architectural ease-out-expo viewport reveal wrapper that respects reduced-motion preferences.
  */
 export function RevealSection({
   children,
@@ -23,10 +23,10 @@ export function RevealSection({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ type: "spring", stiffness: 120, damping: 22, delay }}
+      transition={{ duration: 0.42, ease: [0.23, 1, 0.32, 1], delay }}
       className={className}
     >
       {children}

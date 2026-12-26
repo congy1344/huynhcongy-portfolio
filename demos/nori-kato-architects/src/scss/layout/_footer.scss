@@ -1,0 +1,92 @@
+@use "../abstracts" as *;
+
+// Signature Pentagram inverted architectural colophon footer
+.site-footer {
+  background-color: $color-footer-bg;
+  color: $color-footer-ink;
+  padding-block: $space-16 $space-8;
+  overflow-x: clip;
+
+  @include mq(lg) {
+    padding-block: $space-20 $space-10;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-10;
+    padding-bottom: $space-12;
+    border-bottom: 1px solid $color-footer-border;
+
+    @include mq(md) {
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: $space-8;
+    }
+  }
+
+  &__wordmark {
+    font-size: $text-sm;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: $color-footer-ink;
+    margin-bottom: $space-3;
+  }
+
+  &__bio {
+    max-width: 34ch;
+    font-size: $text-sm;
+    line-height: 1.6;
+    color: $color-footer-muted;
+  }
+
+  &__heading {
+    margin-bottom: $space-3;
+    font-size: $text-xs;
+    font-weight: 500;
+    color: $color-footer-muted;
+  }
+
+  &__list {
+    display: grid;
+    gap: $space-2;
+    font-size: $text-sm;
+    color: $color-footer-ink;
+  }
+
+  &__link {
+    transition: opacity $duration-fast $ease-out;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        opacity: 0.65;
+      }
+    }
+  }
+
+  &__monument {
+    padding-block: $space-10 $space-6;
+    font-size: clamp(3rem, 11.4vw, 10.25rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.048em;
+    color: $color-footer-ink;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  &__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    padding-top: $space-5;
+    border-top: 1px solid $color-footer-border;
+    font-size: $text-xs;
+    color: $color-footer-muted;
+
+    @include mq(sm) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+}

@@ -39,25 +39,31 @@ export function RailNav() {
   return (
     <nav aria-label="Section navigation" className="hidden lg:block">
       <ul className="space-y-1.5">
-        {SECTION_IDS.map((id) => {
+        {SECTION_IDS.map((id, index) => {
           const isActive = activeId === id;
           return (
             <li key={id}>
               <a
                 href={`#${id}`}
                 onClick={() => setActiveId(id)}
-                className={`group flex items-center gap-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-200 ${
+                className={`editorial-rail-link group flex items-center gap-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-200 ${
                   isActive ? "text-[#f1f5f9]" : "text-[#64748b] hover:text-[#cbd5e1]"
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`h-px transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isActive
-                      ? "w-14 bg-[#2dd4bf]"
-                      : "w-7 bg-[#334155] group-hover:w-11 group-hover:bg-[#94a3b8]"
+                  className={`editorial-rail-bar h-px transition-[width,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                    isActive ? "w-14 bg-[#2dd4bf]" : "w-7 bg-[#334155]"
                   }`}
                 />
+                <span
+                  aria-hidden="true"
+                  className={`font-mono text-[10px] font-normal tabular-nums transition-colors duration-200 ${
+                    isActive ? "text-[#2dd4bf]" : "text-[#475569]"
+                  }`}
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <span>{copy[id]}</span>
               </a>
             </li>

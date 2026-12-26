@@ -192,7 +192,10 @@ export function CommandPalette() {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setOpen((prev) => !prev);
+      } else if (event.key === "Escape") {
         setOpen(false);
       }
     };
@@ -271,10 +274,13 @@ export function CommandPalette() {
           />
 
           <motion.div
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97, y: -8 }}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.975, y: -4 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -6 }}
-            transition={{ type: "spring", stiffness: 280, damping: 26 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: -4 }}
+            transition={{
+              duration: prefersReducedMotion ? 0.01 : 0.16,
+              ease: [0.23, 1, 0.32, 1],
+            }}
             onKeyDown={handleListKeyDown}
             className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-white/14 bg-[#11151c] shadow-2xl"
           >
@@ -314,7 +320,7 @@ export function CommandPalette() {
                           type="button"
                           onMouseEnter={() => setSelectedIndex(idx)}
                           onClick={item.perform}
-                          className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm transition-colors ${
+                          className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm transition-[background-color,color,transform] duration-150 active:scale-[0.99] ${
                             active
                               ? "bg-white/[0.08] text-[#f1f5f9]"
                               : "text-[#cbd5e1] hover:bg-white/[0.04]"

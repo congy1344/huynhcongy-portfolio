@@ -11,6 +11,8 @@
   --subtle: #64748b;
   --accent: #2dd4bf;
   --accent-ink: #041513;
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 * {
@@ -21,6 +23,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   color-scheme: dark;
+  font-optical-sizing: auto;
 }
 
 body {
@@ -55,11 +58,47 @@ body {
   font-size: 0.875rem;
   font-weight: 600;
   transform: translateY(-200%);
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 180ms var(--ease-out-expo);
 }
 
 .skip-link:focus {
   transform: translateY(0);
+}
+
+.editorial-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    border-color 200ms var(--ease-out-expo),
+    background-color 200ms var(--ease-out-expo),
+    box-shadow 200ms var(--ease-out-expo);
+}
+
+.editorial-media-zoom {
+  transition: transform 420ms var(--ease-out-expo);
+}
+
+.editorial-arrow-glide {
+  transition:
+    transform 200ms var(--ease-out-expo),
+    color 200ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .editorial-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  }
+  .editorial-card:hover .editorial-media-zoom {
+    transform: scale(1.025);
+  }
+  .editorial-card:hover .editorial-arrow-glide {
+    transform: translate(2px, -2px);
+    color: var(--accent);
+  }
+  .editorial-rail-link:hover .editorial-rail-bar {
+    width: 2.75rem;
+    background-color: #94a3b8;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

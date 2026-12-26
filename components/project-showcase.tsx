@@ -24,7 +24,7 @@ export function ProjectShowcase() {
         return (
           <article
             key={project.slug}
-            className="group/card rounded-xl border border-white/8 bg-[#11151c] p-4 transition-colors duration-200 hover:border-white/20 sm:p-5"
+            className="editorial-card rounded-xl border border-white/8 bg-[#11151c] p-4 sm:p-5"
           >
             <div className="grid grid-cols-1 gap-5 md:grid-cols-[240px_1fr] md:items-start">
               <Link
@@ -43,14 +43,19 @@ export function ProjectShowcase() {
                     fill
                     sizes="(max-width: 768px) 100vw, 240px"
                     priority={index === 0}
-                    className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.02]"
+                    className="editorial-media-zoom object-cover object-top"
                   />
                 </div>
               </Link>
 
               <div className="min-w-0 space-y-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-mono text-xs text-[#64748b]">{project.type}</span>
+                  <span className="inline-flex items-baseline gap-2.5 font-mono text-xs text-[#64748b]">
+                    <span className="tabular-nums text-[#2dd4bf]/80">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{project.type}</span>
+                  </span>
                   <span className="font-mono text-xs text-[#94a3b8]">{project.meta}</span>
                 </div>
 
@@ -64,7 +69,7 @@ export function ProjectShowcase() {
                       <span>{project.title}</span>
                       <ArrowUpRight
                         size={16}
-                        className="text-[#64748b] transition-transform duration-200 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5 group-hover/card:text-[#2dd4bf]"
+                        className="editorial-arrow-glide text-[#64748b]"
                       />
                     </Link>
                   </h3>
@@ -90,7 +95,7 @@ export function ProjectShowcase() {
                   <Link
                     href={`/projects/${project.slug}`}
                     scroll={true}
-                    className="inline-flex items-center gap-1.5 text-[#f1f5f9] transition-colors hover:text-[#2dd4bf]"
+                    className="inline-flex items-center gap-1.5 text-[#f1f5f9] transition-[color,transform] duration-150 hover:text-[#2dd4bf] active:scale-[0.98]"
                   >
                     <span>{copy.actions.readCaseStudy}</span>
                     <ArrowRight size={15} />
@@ -101,7 +106,7 @@ export function ProjectShowcase() {
                       href={project.links[0].href}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[#2dd4bf] transition-colors hover:underline"
+                      className="inline-flex items-center gap-1 text-[#2dd4bf] transition-[color,transform] duration-150 hover:underline active:scale-[0.98]"
                     >
                       <span>{project.links[0].label}</span>
                       <ArrowUpRight size={14} />
@@ -113,7 +118,7 @@ export function ProjectShowcase() {
                       href={githubLink.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[#94a3b8] transition-colors hover:text-[#f1f5f9]"
+                      className="inline-flex items-center gap-1 text-[#94a3b8] transition-[color,transform] duration-150 hover:text-[#f1f5f9] active:scale-[0.98]"
                     >
                       <span>{copy.actions.repository}</span>
                       <ArrowUpRight size={14} />

@@ -1,0 +1,133 @@
+@use "../abstracts" as *;
+
+.hero {
+  padding-block: $space-8 $space-12;
+  border-bottom: 1px solid $color-border;
+
+  @include mq(lg) {
+    padding-block: $space-10 $space-16;
+  }
+
+  &__meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: $space-2;
+    padding-bottom: $space-5;
+    margin-bottom: $space-6;
+    border-bottom: 1px solid $color-border;
+    font-size: $text-xs;
+    color: $color-ink-muted;
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-6;
+    align-items: end;
+    margin-bottom: $space-8;
+
+    @include mq(lg) {
+      grid-template-columns: 1.38fr 0.62fr;
+      gap: $space-12;
+    }
+  }
+
+  &__title {
+    font-size: $text-display;
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    color: $color-ink;
+  }
+
+  &__line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+  }
+
+  &__line {
+    display: block;
+    animation: heroLineRise 680ms $ease-out both;
+
+    &--delay {
+      animation-delay: 85ms;
+    }
+  }
+
+  &__aside {
+    display: grid;
+    gap: $space-5;
+    animation: heroFadeIn 640ms $ease-out 140ms both;
+  }
+
+  &__desc {
+    max-width: 38ch;
+    font-size: $text-base;
+    line-height: 1.58;
+    color: $color-ink-secondary;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-3;
+  }
+
+  &__frame {
+    position: relative;
+    overflow: hidden;
+    background-color: $color-surface;
+    aspect-ratio: 16 / 9;
+
+    @include mq(lg) {
+      aspect-ratio: 21 / 9;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &__caption {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    padding-top: $space-3;
+    font-size: $text-xs;
+    color: $color-ink-muted;
+
+    @include mq(sm) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+}
+
+@keyframes heroLineRise {
+  from {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes heroFadeIn {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

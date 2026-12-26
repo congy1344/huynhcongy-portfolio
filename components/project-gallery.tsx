@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { ProjectMedia } from "@/data/portfolio";
 
 /**
@@ -10,6 +11,7 @@ import type { ProjectMedia } from "@/data/portfolio";
  */
 export function ProjectGallery({ items }: { items: ProjectMedia[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
   if (items.length === 0) return null;
 
@@ -35,43 +37,54 @@ export function ProjectGallery({ items }: { items: ProjectMedia[] }) {
       className="space-y-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2dd4bf]/70 focus-visible:rounded-xl"
     >
       <div className="overflow-hidden rounded-xl border border-white/10 bg-[#11151c] p-2">
-        {isPortrait ? (
-          <div className="flex justify-center rounded-lg border border-white/8 bg-[#0a0c10] px-4 py-4">
-            <div
-              className="relative w-full max-w-[300px] overflow-hidden rounded-xl border border-white/10 bg-[#0a0c10] shadow-2xl"
-              style={{ aspectRatio: `${active.width} / ${active.height}` }}
-            >
-              <Image
-                key={active.src}
-                src={active.src}
-                alt={active.alt}
-                fill
-                priority
-                sizes="300px"
-                className="object-contain"
-              />
-            </div>
-          </div>
-        ) : (
-          <div
-            className="relative w-full overflow-hidden rounded-lg border border-white/8 bg-[#0a0c10]"
-            style={{ aspectRatio: `${active.width} / ${active.height}` }}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={active.src}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.992 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.996 }}
+            transition={{
+              duration: prefersReducedMotion ? 0.01 : 0.2,
+              ease: [0.23, 1, 0.32, 1],
+            }}
           >
-            <Image
-              key={active.src}
-              src={active.src}
-              alt={active.alt}
-              fill
-              priority
-              sizes="(max-width: 1152px) 100vw, 1120px"
-              className="object-cover object-top"
-            />
-          </div>
-        )}
+            {isPortrait ? (
+              <div className="flex justify-center rounded-lg border border-white/8 bg-[#0a0c10] px-4 py-4">
+                <div
+                  className="relative w-full max-w-[300px] overflow-hidden rounded-xl border border-white/10 bg-[#0a0c10] shadow-2xl"
+                  style={{ aspectRatio: `${active.width} / ${active.height}` }}
+                >
+                  <Image
+                    src={active.src}
+                    alt={active.alt}
+                    fill
+                    priority
+                    sizes="300px"
+                    className="object-contain"
+                  />
+                </div>
+              </div>
+            ) : (
+              <div
+                className="relative w-full overflow-hidden rounded-lg border border-white/8 bg-[#0a0c10]"
+                style={{ aspectRatio: `${active.width} / ${active.height}` }}
+              >
+                <Image
+                  src={active.src}
+                  alt={active.alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1152px) 100vw, 1120px"
+                  className="object-cover object-top"
+                />
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
 
         <div className="flex flex-col justify-between gap-2 px-2 pt-3 pb-1 sm:flex-row sm:items-center">
           <p className="text-xs leading-relaxed text-[#cbd5e1]">{active.caption}</p>
-          <span className="shrink-0 font-mono text-xs text-[#64748b]">
+          <span className="shrink-0 font-mono text-xs tabular-nums text-[#64748b]">
             {String(activeIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
           </span>
         </div>
@@ -101,7 +114,7 @@ export function ProjectGallery({ items }: { items: ProjectMedia[] }) {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveIndex(idx)}
-                className={`group rounded-xl border p-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2dd4bf] ${
+                className={`group rounded-xl border p-2 text-left transition-[border-color,background-color,transform] duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2dd4bf] ${
                   isSelected
                     ? "border-[#2dd4bf]/60 bg-[#161b24]"
                     : "border-white/8 bg-[#11151c] hover:border-white/25"

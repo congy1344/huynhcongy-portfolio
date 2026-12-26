@@ -1,0 +1,146 @@
+@use "../abstracts" as *;
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-5;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity $duration-exit $ease-out;
+
+  &--open {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity $duration-enter $ease-out;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba($color-ink, 0.56);
+  }
+
+  &__dialog {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: $space-6;
+    background-color: $color-canvas;
+    border: 1px solid $color-rule;
+    transform: translateY(10px) scale(0.96);
+    opacity: 0;
+    transition:
+      transform $duration-exit $ease-out,
+      opacity $duration-exit $ease-out;
+
+    @include mq(sm) {
+      padding: $space-8;
+    }
+  }
+
+  &--open &__dialog {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    transition:
+      transform $duration-enter $ease-out,
+      opacity $duration-enter $ease-out;
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: $space-4;
+    padding-bottom: $space-4;
+    border-bottom: 1px solid $color-rule;
+  }
+
+  &__title {
+    font-size: $text-2xl;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: $color-ink;
+    border: 1px solid $color-border;
+    transition: background-color $duration-fast $ease-out;
+
+    &:hover {
+      background-color: $color-surface;
+    }
+  }
+
+  &__media {
+    margin-top: $space-5;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: $color-surface;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__body {
+    display: grid;
+    gap: $space-5;
+    padding-block: $space-5;
+  }
+
+  &__desc {
+    font-size: $text-sm;
+    line-height: 1.65;
+    color: $color-ink-secondary;
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-4;
+    padding: $space-4;
+    background-color: $color-surface;
+  }
+
+  &__fact-key {
+    font-size: $text-xs;
+    color: $color-ink-muted;
+  }
+
+  &__fact-val {
+    margin-top: 2px;
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $color-ink;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: $space-3;
+    padding-top: $space-4;
+    border-top: 1px solid $color-border;
+  }
+}

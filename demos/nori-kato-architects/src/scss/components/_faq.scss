@@ -1,0 +1,96 @@
+@use "../abstracts" as *;
+
+.faq {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-10;
+  align-items: start;
+
+  @include mq(lg) {
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: $space-16;
+  }
+
+  &__intro {
+    @include mq(lg) {
+      position: sticky;
+      top: calc(#{$header-height} + #{$space-8});
+    }
+  }
+
+  &__list {
+    border-top: 1px solid $color-rule;
+  }
+
+  &__item {
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-4;
+    width: 100%;
+    padding-block: $space-5;
+    font-size: $text-base;
+    font-weight: 600;
+    line-height: 1.4;
+    color: $color-ink;
+    text-align: left;
+    transition: color $duration-fast $ease-out;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+
+  &__icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 50% 0 auto;
+      height: 1.5px;
+      background-color: currentColor;
+      transform: translateY(-50%);
+      transition: transform $duration-base $ease-out, opacity $duration-base $ease-out;
+    }
+
+    &::after {
+      transform: translateY(-50%) rotate(90deg);
+    }
+  }
+
+  &__trigger[aria-expanded="true"] &__icon::after {
+    transform: translateY(-50%) rotate(0deg);
+    opacity: 0;
+  }
+
+  &__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows $duration-base $ease-out;
+  }
+
+  &__trigger[aria-expanded="true"] + &__panel {
+    grid-template-rows: 1fr;
+  }
+
+  &__content {
+    overflow: hidden;
+  }
+
+  &__answer {
+    max-width: 62ch;
+    padding-bottom: $space-5;
+    font-size: $text-sm;
+    line-height: 1.65;
+    color: $color-ink-secondary;
+  }
+}

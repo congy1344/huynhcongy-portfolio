@@ -1,0 +1,235 @@
+@use "../abstracts" as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  height: $header-height;
+  background-color: rgba($color-canvas, 0.94);
+  border-bottom: 1px solid $color-border;
+  backdrop-filter: blur(10px);
+
+  &__inner {
+    @include container;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-6;
+    height: 100%;
+  }
+
+  &__brand-group {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-4;
+    flex-shrink: 0;
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  &__section-index {
+    display: none;
+    padding-left: $space-4;
+    border-left: 1px solid $color-border;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: $color-ink-muted;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    @include mq(lg) {
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+
+  &__progress {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: $color-accent;
+    transform-origin: left;
+    transform: scaleX(0);
+    pointer-events: none;
+  }
+
+  &__wordmark {
+    font-size: $text-sm;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: $color-ink;
+  }
+
+  &__nav {
+    display: none;
+
+    @include mq(md) {
+      display: flex;
+      align-items: center;
+      gap: $space-8;
+    }
+  }
+
+  &__link {
+    position: relative;
+    font-size: $text-sm;
+    font-weight: 500;
+    color: $color-ink-secondary;
+    white-space: nowrap;
+    transition: color $duration-fast $ease-out;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: -4px;
+      height: 1px;
+      background-color: $color-ink;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform $duration-fast $ease-out;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: $color-ink;
+
+        &::after {
+          transform: scaleX(1);
+        }
+      }
+    }
+  }
+
+  &__cta.btn {
+    display: none;
+
+    @include mq(md) {
+      display: inline-flex;
+    }
+  }
+
+  &__toggle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid $color-border;
+    transition: background-color $duration-fast $ease-out;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: $color-surface;
+      }
+    }
+
+    @include mq(md) {
+      display: none;
+    }
+  }
+
+  &__bar {
+    width: 18px;
+    height: 1.5px;
+    background-color: $color-ink;
+  }
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: $z-drawer;
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity $duration-exit $ease-out;
+
+  @include mq(md) {
+    display: none;
+  }
+
+  &--open {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity $duration-enter $ease-out;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba($color-ink, 0.48);
+  }
+
+  &__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(320px, 86vw);
+    height: 100%;
+    padding: $space-6;
+    background-color: $color-canvas;
+    border-left: 1px solid $color-border;
+    transform: translateX(100%);
+    transition: transform $duration-exit $ease-out;
+  }
+
+  &--open &__panel {
+    transform: translateX(0);
+    transition: transform 340ms $ease-drawer;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: $space-5;
+    border-bottom: 1px solid $color-rule;
+  }
+
+  &__brand {
+    font-size: $text-sm;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: $color-ink;
+    border: 1px solid $color-border;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    margin-block: $space-6;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    font-size: $text-lg;
+    font-weight: 500;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__cta {
+    margin-top: auto;
+  }
+}

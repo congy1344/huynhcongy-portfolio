@@ -60,8 +60,8 @@ export function ProjectCaseStudyContent({ slug }: { slug: string }) {
           )}
 
           {/* QUICK FACTS 4-CELL STRIP */}
-          <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-white/8 bg-[#11151c] p-4">
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 pt-0 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="bg-[#11151c] p-4">
               <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748b]">
                 {copy.role}
               </p>
@@ -69,7 +69,7 @@ export function ProjectCaseStudyContent({ slug }: { slug: string }) {
                 {project.quickFacts.role}
               </p>
             </div>
-            <div className="rounded-xl border border-white/8 bg-[#11151c] p-4">
+            <div className="bg-[#11151c] p-4">
               <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748b]">
                 {copy.timeline}
               </p>
@@ -77,7 +77,7 @@ export function ProjectCaseStudyContent({ slug }: { slug: string }) {
                 {project.quickFacts.timeline}
               </p>
             </div>
-            <div className="rounded-xl border border-white/8 bg-[#11151c] p-4">
+            <div className="bg-[#11151c] p-4">
               <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748b]">
                 {copy.team}
               </p>
@@ -85,7 +85,7 @@ export function ProjectCaseStudyContent({ slug }: { slug: string }) {
                 {project.quickFacts.team}
               </p>
             </div>
-            <div className="rounded-xl border border-white/8 bg-[#11151c] p-4">
+            <div className="bg-[#11151c] p-4">
               <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748b]">
                 {copy.keyEvidence}
               </p>
@@ -126,7 +126,7 @@ export function ProjectCaseStudyContent({ slug }: { slug: string }) {
                         href={`#${anchor}`}
                         className="flex items-center gap-2.5 text-[#94a3b8] transition-colors hover:text-[#2dd4bf]"
                       >
-                        <span className="font-mono text-xs text-[#64748b]">
+                        <span className="font-mono text-xs tabular-nums text-[#64748b]">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <span>{section.title}</span>
@@ -147,7 +147,7 @@ export function ProjectCaseStudyContent({ slug }: { slug: string }) {
                     id={anchor}
                     className="scroll-mt-24 grid grid-cols-1 gap-3 border-b border-white/8 pb-12 last:border-b-0 sm:grid-cols-[48px_1fr] sm:gap-6"
                   >
-                    <p className="font-mono text-sm font-medium text-[#64748b]">
+                    <p className="font-mono text-sm font-medium tabular-nums text-[#64748b]">
                       {String(index + 1).padStart(2, "0")}
                     </p>
                     <div className="space-y-4">

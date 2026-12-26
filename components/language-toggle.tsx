@@ -1,12 +1,15 @@
 "use client";
 
+import { motion, useReducedMotion } from "motion/react";
 import { useLanguage } from "@/components/language-provider";
 
 /**
- * Clean monochrome segmented toggle for switching between English (EN) and Vietnamese (VI).
+ * Clean monochrome segmented toggle with sliding indicator for switching between EN and VI.
  */
 export function LanguageToggle({ compact = false }: { compact?: boolean }) {
   const { lang, setLang } = useLanguage();
+  const prefersReducedMotion = useReducedMotion();
+  const indicatorId = compact ? "lang-pill-compact" : "lang-pill-full";
 
   return (
     <div
@@ -22,15 +25,27 @@ export function LanguageToggle({ compact = false }: { compact?: boolean }) {
             type="button"
             onClick={() => setLang(code)}
             aria-pressed={active}
-            className={`rounded-full font-mono font-medium uppercase transition-colors ${
+            className={`relative rounded-full font-mono font-medium uppercase transition-[color,transform] duration-150 active:scale-[0.96] ${
               compact ? "px-2 py-1 text-[11px]" : "px-2.5 py-1 text-xs"
             } ${
               active
-                ? "bg-[#f1f5f9] text-[#0a0c10]"
+                ? "text-[#0a0c10]"
                 : "text-[#94a3b8] hover:text-[#f1f5f9]"
             }`}
           >
-            {code}
+            {active && (
+              <motion.span
+                layoutId={indicatorId}
+                aria-hidden="true"
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0.01 }
+                    : { duration: 0.22, ease: [0.23, 1, 0.32, 1] }
+                }
+                className="absolute inset-0 rounded-full bg-[#f1f5f9]"
+              />
+            )}
+            <span className="relative z-10">{code}</span>
           </button>
         );
       })}

@@ -347,6 +347,8 @@ export const portfolio = {
         "Tailwind CSS",
         "TanStack Query",
         "HTML5 / CSS3",
+        "SCSS (BEM)",
+        "Vanilla JS (ES6)",
         "Design Systems & Tokens",
         "CSS Grid / Flexbox / Container Queries",
         "Motion & Micro-Interactions",
@@ -463,6 +465,8 @@ const portfolioVi = {
         "Tailwind CSS",
         "TanStack Query",
         "HTML5 / CSS3",
+        "SCSS (BEM)",
+        "Vanilla JS (ES6)",
         "Design System & Token",
         "CSS Grid / Flexbox / Container Queries",
         "Motion & Micro-Interactions",
@@ -884,6 +888,110 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "nori-kato-architects",
+    title: "NORI & KATO ARCHITECTS",
+    subtitle: "Swiss Architectural Editorial Landing Page (HTML5, SCSS BEM & Vanilla JS)",
+    type: "Frontend Craft & Zero-Framework Build",
+    meta: "Live static demo, 0 JS/CSS frameworks, WAI-ARIA + Playwright verified",
+    summary:
+      "Zero-framework architectural studio showcase crafted with Semantic HTML5, modular SCSS (BEM), and Vanilla ES6 modules — featuring an asymmetric 12-column grid, Grid/Index ledger toggle, sliding category indicator, damped-lerp cursor pill, and accessible modal/carousel/form interactions.",
+    decision:
+      "Build every layout, transition, and interactive widget directly on native web platform APIs (CSS Grid, clip-path, IntersectionObserver, Pointer Events, WAI-ARIA) with strict GPU-only animations and fine-pointer hover gating.",
+    evidence:
+      "Hosted statically inside this portfolio; compiled with Dart Sass (0 warnings) and verified by Playwright across 1440×900 and 390×844 viewports with zero console errors and zero horizontal overflow.",
+    image: "/projects/nori-kato-desktop.png",
+    imageAlt: "NORI & KATO ARCHITECTS editorial hero showcasing pale concrete courtyard house and typographic hierarchy",
+    imageWidth: 1440,
+    imageHeight: 900,
+    gallery: [
+      {
+        src: "/projects/nori-kato-desktop.png",
+        alt: "NORI & KATO ARCHITECTS desktop hero at 1440x900 viewport",
+        label: "Editorial Hero",
+        caption: "Asymmetric editorial hero with masked headline reveals, monochrome + deep moss accent, and 0px architectural corners.",
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: "/projects/nori-kato-index.png",
+        alt: "NORI & KATO ARCHITECTS Selected Projects in tabular Index ledger view",
+        label: "Index Ledger View",
+        caption: "S5-Style inspired Grid/Index toggle displaying commissions in a 1px hairline ledger synchronized with category filters.",
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: "/projects/nori-kato-mobile.png",
+        alt: "NORI & KATO ARCHITECTS mobile layout at 390x844 viewport",
+        label: "Mobile View",
+        caption: "Responsive 390×844 layout with slide-in navigation drawer, clean stacking, and zero horizontal overflow.",
+        width: 390,
+        height: 844,
+      },
+    ],
+    technologies: [
+      "HTML5",
+      "SCSS (BEM)",
+      "Vanilla JS (ES6)",
+      "CSS Grid",
+      "WAI-ARIA",
+      "IntersectionObserver",
+      "Pointer Events",
+      "Playwright",
+    ],
+    links: [
+      { label: "Live Demo", href: "/demos/nori-kato-architects/index.html" },
+      {
+        label: "GitHub Source",
+        href: "https://github.com/congy1344/huynhcongy-portfolio/tree/main/demos/nori-kato-architects",
+      },
+    ],
+    quickFacts: {
+      role: "Solo Frontend & UI Engineer",
+      timeline: "Frontend Showcase (2026)",
+      team: "Solo",
+      impact: "0 frameworks, Sass BEM architecture, 9/9 Playwright checks",
+    },
+    sections: [
+      {
+        title: "Overview",
+        body: [
+          "NORI & KATO ARCHITECTS is a standalone static concept landing page built to demonstrate foundational frontend markup, modular SCSS architecture, and zero-framework JavaScript engineering without React, Tailwind, or animation libraries.",
+          "Inspired by Pentagram editorial pacing, Airshop spatial calm, Framer/Emil Kowalski easing discipline, and Japanese architectural directories (S5-Style, I/O 3000), every detail prioritizes typographic structure, breathing room, and tactile interaction.",
+        ],
+      },
+      {
+        title: "Design Engineering & Layout Craft",
+        body: [
+          "The visual system locks onto a disciplined monochrome palette with a single Deep Forest Moss accent (#1b4332), 0px architectural corners, strict tabular numerals, and an inverted dark colophon footer anchored by a monumental wordmark.",
+        ],
+        bullets: [
+          "Modular SCSS (7-1 style BEM partials): Design tokens, responsive mixins, layout partials (header, footer), and isolated component modules compiled cleanly with Dart Sass",
+          "Asymmetric editorial rhythm: 12-column alternating 7/5 and 5/7 broadsheet project grid that switches seamlessly to a 1px hairline ledger table in Index mode",
+          "Scroll-linked chrome: Sticky header featuring a GPU-driven 2px reading progress hairline (scaleX) and a desktop section counter (01 / 06) powered by IntersectionObserver",
+        ],
+      },
+      {
+        title: "Interactive Vanilla JS Modules",
+        body: [
+          "Seven focused ES6 modules handle progressive interactions with proper keyboard semantics, focus restoration, and reduced-motion compliance:",
+        ],
+        bullets: [
+          "Category filter tabs & Grid/Index toggle: WAI-ARIA tablist with arrow-key navigation, a sliding active indicator (0ms instant on keyboard, 240ms cubic-bezier on pointer), and synchronized filtering across both grid and ledger views",
+          "Interior study carousel & modal dossier: Pointer-draggable carousel (setPointerCapture with edge damping) plus accessible project dossier dialogs closing cleanly on Escape or backdrop click",
+          "Budget estimator & inquiry form: Real-time reference range calculation with inline validation that clears errors cleanly as fields become valid, plus FAQ accordion and mobile slide-in drawer",
+        ],
+      },
+      {
+        title: "Responsive & Automated Verification",
+        body: [
+          "Hover transitions and the damped-lerp cursor pill are strictly gated behind @media (hover: hover) and (pointer: fine) so touchscreens never experience sticky hover states, while prefers-reduced-motion removes motion safely.",
+          "Automated Playwright checks confirmed zero console errors, zero horizontal overflow across 1440×900 desktop and 390×844 mobile viewports, working Grid/Index toggling and category filtering, modal open/Escape close, and live scroll progress updates.",
+        ],
+      },
+    ],
+  },
 ];
 
 const projectsVi: Project[] = [
@@ -1166,6 +1274,86 @@ const projectsVi: Project[] = [
         title: "Bài học rút ra",
         body: [
           "Kết hợp bộ lọc SQL quan hệ, chỉ mục vector, crawler đa nguồn và cơ chế fallback nhiều nhà cung cấp LLM giúp rèn luyện cách giữ thao tác mạng chậm ngoài khóa database nhưng vẫn đảm bảo cache nhất quán khi người dùng thay CV mới.",
+        ],
+      },
+    ],
+  },
+  {
+    ...projects[3],
+    subtitle: "Trang Landing Page Kiến trúc Phong cách Editorial (HTML5, SCSS BEM & Vanilla JS)",
+    type: "Kỹ thuật Frontend & Không dùng Framework",
+    meta: "Live demo tĩnh, 0 framework JS/CSS, chuẩn WAI-ARIA + Playwright",
+    summary:
+      "Trang giới thiệu văn phòng kiến trúc không dùng framework, xây dựng hoàn toàn bằng Semantic HTML5, SCSS (BEM) dạng module và Vanilla ES6 — gồm lưới bất đối xứng 12 cột, chuyển chế độ Grid/Index, tab trượt mượt, cursor pill và các tương tác chuẩn accessibility.",
+    decision:
+      "Triển khai toàn bộ bố cục, chuyển động và widget tương tác bằng API gốc của trình duyệt (CSS Grid, clip-path, IntersectionObserver, Pointer Events, WAI-ARIA), chỉ animate GPU và giới hạn hover cho thiết bị có chuột.",
+    evidence:
+      "Host trực tiếp trong portfolio; biên dịch bằng Dart Sass (0 cảnh báo) và kiểm chứng tự động bằng Playwright trên desktop 1440×900 lẫn mobile 390×844 với 0 lỗi console và không tràn ngang.",
+    gallery: [
+      {
+        ...projects[3].gallery[0],
+        label: "Trang mở đầu Editorial",
+        caption: "Hero bất đối xứng với hiệu ứng mở tiêu đề masked line, bảng màu đơn sắc điểm xanh rêu và góc vuông 0px kiến trúc.",
+      },
+      {
+        ...projects[3].gallery[1],
+        label: "Chế độ Bảng Index",
+        caption: "Nút chuyển Grid/Index lấy cảm hứng S5-Style, trình bày dự án dạng bảng kẻ mảnh 1px đồng bộ cùng bộ lọc danh mục.",
+      },
+      {
+        ...projects[3].gallery[2],
+        label: "Giao diện Mobile",
+        caption: "Bố cục mobile 390×844 với drawer điều hướng trượt ngang, sắp xếp thoáng và không tràn khung.",
+      },
+    ],
+    links: [
+      { label: "Xem Demo Live", href: "/demos/nori-kato-architects/index.html" },
+      {
+        label: "Mã nguồn GitHub",
+        href: "https://github.com/congy1344/huynhcongy-portfolio/tree/main/demos/nori-kato-architects",
+      },
+    ],
+    quickFacts: {
+      role: "Kỹ sư Frontend & UI (Solo)",
+      timeline: "Dự án trình diễn Frontend (2026)",
+      team: "Cá nhân",
+      impact: "0 framework, kiến trúc SCSS BEM, 9/9 kiểm tra Playwright",
+    },
+    sections: [
+      {
+        title: "Tổng quan",
+        body: [
+          "NORI & KATO ARCHITECTS là trang concept tĩnh độc lập nhằm thể hiện nền tảng cắt HTML chuẩn semantic, kiến trúc SCSS theo BEM và lập trình Vanilla JS thuần mà không phụ thuộc React, Tailwind hay thư viện animation.",
+          "Lấy cảm hứng từ nhịp trình bày editorial của Pentagram, sự tối giản của Airshop, kỷ luật chuyển động Framer/Emil Kowalski và các thư viện thiết kế kiến trúc Nhật Bản (S5-Style, I/O 3000).",
+        ],
+      },
+      {
+        title: "Kỹ thuật Layout & Art Direction",
+        body: [
+          "Hệ thống thị giác giữ bảng màu đơn sắc với duy nhất 1 màu nhấn xanh rêu trầm (#1b4332), góc cạnh 0px, chữ số tabular và footer colophon nền đảo tương phản cao kèm wordmark cỡ lớn.",
+        ],
+        bullets: [
+          "Kiến trúc SCSS module theo BEM: Tách rõ token, mixin responsive, layout (header, footer) và từng component độc lập, biên dịch sạch bằng Dart Sass",
+          "Nhịp bố cục bất đối xứng: Lưới dự án 12 cột xen kẽ 7/5 và 5/7 có thể chuyển mượt sang bảng danh mục kẻ mảnh 1px ở chế độ Index",
+          "Thanh tiến độ cuộn & chỉ mục section: Header cố định có đường progress 2px chạy bằng GPU (scaleX) và bộ đếm 01 / 06 cập nhật theo IntersectionObserver",
+        ],
+      },
+      {
+        title: "Các module Vanilla JS tương tác",
+        body: [
+          "7 module ES6 độc lập đảm nhiệm tương tác chuẩn bàn phím, quản lý focus và tôn trọng chế độ giảm chuyển động:",
+        ],
+        bullets: [
+          "Tab lọc danh mục & nút Grid/Index: Chuẩn WAI-ARIA tablist điều hướng bằng phím mũi tên, indicator trượt (0ms khi dùng bàn phím, 240ms cubic-bezier khi click) và lọc đồng bộ cả 2 chế độ xem",
+          "Carousel kéo thả & Modal Dossier: Carousel hỗ trợ kéo bằng Pointer Events (setPointerCapture, lực cản biên) cùng hộp thoại hồ sơ dự án đóng bằng Escape hoặc click nền",
+          "Ước tính chi phí & Form liên hệ: Tính toán ngân sách tham khảo trực tiếp, validation inline tự xóa lỗi ngay khi nhập hợp lệ, FAQ accordion và drawer mobile",
+        ],
+      },
+      {
+        title: "Responsive & Kiểm chứng tự động",
+        body: [
+          "Mọi hiệu ứng hover và cursor pill bám chuột đều được gói trong @media (hover: hover) and (pointer: fine) để tránh kẹt trạng thái trên màn hình cảm ứng, đồng thời hỗ trợ prefers-reduced-motion.",
+          "Kiểm tra tự động bằng Playwright xác nhận 0 lỗi console, không tràn ngang ở 1440×900 lẫn 390×844, chuyển đổi Grid/Index và bộ lọc hoạt động đồng bộ, mở/đóng modal chuẩn bàn phím và thanh progress cuộn cập nhật mượt.",
         ],
       },
     ],

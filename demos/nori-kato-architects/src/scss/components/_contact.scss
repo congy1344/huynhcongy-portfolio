@@ -1,0 +1,214 @@
+@use "../abstracts" as *;
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-10;
+  align-items: start;
+
+  @include mq(lg) {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: $space-16;
+  }
+
+  &__estimator {
+    display: grid;
+    gap: $space-6;
+    padding: $space-6;
+    background-color: $color-canvas;
+    border: 1px solid $color-border;
+
+    @include mq(md) {
+      padding: $space-8;
+    }
+  }
+
+  &__output {
+    padding-bottom: $space-6;
+    border-bottom: 1px solid $color-rule;
+  }
+
+  &__output-label {
+    font-size: $text-xs;
+    color: $color-ink-muted;
+  }
+
+  &__range {
+    margin-top: $space-2;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: $color-accent;
+    transition: filter 140ms ease, opacity 140ms ease;
+
+    &.is-updating {
+      filter: blur(2px);
+      opacity: 0.65;
+    }
+  }
+
+  &__timeline {
+    margin-top: $space-2;
+    font-size: $text-sm;
+    color: $color-ink-secondary;
+  }
+
+  &__form {
+    display: grid;
+    gap: $space-5;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-5;
+
+    @include mq(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__field {
+    display: grid;
+    gap: $space-2;
+  }
+
+  &__label {
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $color-ink;
+  }
+
+  &__req {
+    color: $color-error;
+  }
+
+  &__input,
+  &__select,
+  &__textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: $space-2 $space-3;
+    font-size: $text-sm;
+    color: $color-ink;
+    background-color: $color-canvas;
+    border: 1px solid $color-border;
+    transition: border-color $duration-fast $ease-out, background-color $duration-fast $ease-out;
+
+    &::placeholder {
+      color: $color-ink-muted;
+    }
+
+    &:hover {
+      border-color: $color-ink-secondary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: -1px;
+      border-color: $color-accent;
+    }
+
+    &[aria-invalid="true"] {
+      border-color: $color-error;
+      background-color: $color-error-bg;
+    }
+  }
+
+  &__textarea {
+    min-height: 112px;
+    resize: vertical;
+  }
+
+  &__fieldset {
+    display: grid;
+    gap: $space-2;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__tiers {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-2;
+
+    @include mq(sm) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__tier {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: $space-3;
+    border: 1px solid $color-border;
+    background-color: $color-canvas;
+    cursor: pointer;
+    transition: border-color $duration-fast $ease-out, background-color $duration-fast $ease-out;
+
+    &:hover {
+      border-color: $color-ink;
+    }
+
+    &:has(input:checked) {
+      border-color: $color-accent;
+      background-color: $color-accent-soft;
+    }
+
+    &:has(input:focus-visible) {
+      @include focus-ring;
+    }
+  }
+
+  &__tier-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &__tier-title {
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $color-ink;
+  }
+
+  &__tier-sub {
+    font-size: $text-xs;
+    color: $color-ink-secondary;
+  }
+
+  &__note {
+    font-size: $text-xs;
+    color: $color-ink-muted;
+  }
+
+  &__error {
+    font-size: $text-xs;
+    font-weight: 500;
+    color: $color-error;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__feedback {
+    padding: $space-4;
+    font-size: $text-sm;
+    border: 1px solid $color-accent;
+    background-color: $color-success-bg;
+    color: $color-success;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "nori-kato-architects-lp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NORI & KATO ARCHITECTS — Swiss Architectural Editorial Landing Page built with Semantic HTML5, modular SCSS (BEM), and zero-framework Vanilla JS.",
+  "scripts": {
+    "build:css": "sass src/scss/main.scss dist/css/main.css --style=expanded --source-map",
+    "build:css:min": "sass src/scss/main.scss dist/css/main.min.css --style=compressed --no-source-map",
+    "watch:css": "sass --watch src/scss/main.scss:dist/css/main.css --source-map",
+    "build": "npm run build:css && npm run build:css:min",
+    "preview": "npx serve ."
+  },
+  "devDependencies": {
+    "sass": "^1.109.0"
+  }
+}
