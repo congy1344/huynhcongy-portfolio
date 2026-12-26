@@ -29,7 +29,7 @@ export function RailSocialLinks() {
           rel="noreferrer"
           aria-label="GitHub"
           title="GitHub (@congy1344)"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#11151c] text-[#94a3b8] transition-colors duration-200 hover:border-white/25 hover:text-[#f1f5f9] active:scale-[0.96]"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#11151c] text-[#94a3b8] transition-[background-color,border-color,color,transform] duration-150 hover:border-white/25 hover:text-[#f1f5f9] active:scale-[0.96]"
         >
           <GithubLogo size={18} />
         </a>
@@ -40,7 +40,7 @@ export function RailSocialLinks() {
           rel="noreferrer"
           aria-label="LinkedIn"
           title="LinkedIn (huynh-cong-y)"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#11151c] text-[#94a3b8] transition-colors duration-200 hover:border-white/25 hover:text-[#f1f5f9] active:scale-[0.96]"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#11151c] text-[#94a3b8] transition-[background-color,border-color,color,transform] duration-150 hover:border-white/25 hover:text-[#f1f5f9] active:scale-[0.96]"
         >
           <LinkedinLogo size={18} />
         </a>
@@ -49,7 +49,7 @@ export function RailSocialLinks() {
           href={`mailto:${localized.person.email}`}
           aria-label={copy.emailMe}
           title={localized.person.email}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#11151c] text-[#94a3b8] transition-colors duration-200 hover:border-white/25 hover:text-[#f1f5f9] active:scale-[0.96]"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#11151c] text-[#94a3b8] transition-[background-color,border-color,color,transform] duration-150 hover:border-white/25 hover:text-[#f1f5f9] active:scale-[0.96]"
         >
           <EnvelopeSimple size={18} />
         </a>
@@ -62,7 +62,7 @@ export function RailSocialLinks() {
           rel="noreferrer"
           aria-label={copy.downloadResume}
           title={copy.downloadResume}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#11151c] text-[#94a3b8] transition-colors duration-200 hover:border-white/25 hover:text-[#f1f5f9] active:scale-[0.96]"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#11151c] text-[#94a3b8] transition-[background-color,border-color,color,transform] duration-150 hover:border-white/25 hover:text-[#f1f5f9] active:scale-[0.96]"
         >
           <FilePdf size={18} />
         </a>
@@ -89,7 +89,7 @@ export function ContactActionCluster() {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <a
           href={`mailto:${localized.person.email}`}
-          className="flex items-center gap-3 rounded-xl border border-white/8 bg-[#0a0c10] px-4 py-3 text-sm text-[#cbd5e1] transition-colors hover:border-white/20 hover:text-[#f1f5f9]"
+          className="editorial-card flex items-center gap-3 rounded-xl border border-white/8 bg-[#0a0c10] px-4 py-3 text-sm text-[#cbd5e1] hover:text-[#f1f5f9] active:scale-[0.99]"
         >
           <EnvelopeSimple size={18} className="shrink-0 text-[#94a3b8]" />
           <span className="truncate">{localized.person.email}</span>
@@ -97,7 +97,7 @@ export function ContactActionCluster() {
 
         <a
           href={`tel:${localized.person.phone.replaceAll(" ", "")}`}
-          className="flex items-center gap-3 rounded-xl border border-white/8 bg-[#0a0c10] px-4 py-3 text-sm text-[#cbd5e1] transition-colors hover:border-white/20 hover:text-[#f1f5f9]"
+          className="editorial-card flex items-center gap-3 rounded-xl border border-white/8 bg-[#0a0c10] px-4 py-3 text-sm text-[#cbd5e1] hover:text-[#f1f5f9] active:scale-[0.99]"
         >
           <Phone size={18} className="shrink-0 text-[#94a3b8]" />
           <span>{localized.person.phone}</span>
@@ -107,7 +107,7 @@ export function ContactActionCluster() {
       <div className="flex flex-wrap items-center gap-3">
         <a
           href={`mailto:${localized.person.email}`}
-          className="inline-flex items-center gap-2 rounded-full bg-[#f1f5f9] px-5 py-2.5 text-sm font-semibold text-[#0a0c10] transition-colors duration-200 hover:bg-white active:scale-[0.98] whitespace-nowrap"
+          className="inline-flex items-center gap-2 rounded-full bg-[#f1f5f9] px-5 py-2.5 text-sm font-semibold text-[#0a0c10] transition-[background-color,border-color,color,transform] duration-150 hover:bg-white active:scale-[0.97] whitespace-nowrap"
         >
           <EnvelopeSimple size={16} weight="bold" />
           <span>{copy.emailMe}</span>
@@ -119,7 +119,7 @@ export function ContactActionCluster() {
           href={localized.person.github}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#11151c] px-4 py-2.5 text-sm font-medium text-[#f1f5f9] transition-colors duration-200 hover:border-white/25 active:scale-[0.98] whitespace-nowrap"
+          className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#11151c] px-4 py-2.5 text-sm font-medium text-[#f1f5f9] transition-[background-color,border-color,color,transform] duration-150 hover:border-white/25 active:scale-[0.97] whitespace-nowrap"
         >
           <GithubLogo size={16} />
           <span>{copy.github}</span>
@@ -129,7 +129,7 @@ export function ContactActionCluster() {
           href={localized.person.linkedin}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#11151c] px-4 py-2.5 text-sm font-medium text-[#f1f5f9] transition-colors duration-200 hover:border-white/25 active:scale-[0.98] whitespace-nowrap"
+          className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#11151c] px-4 py-2.5 text-sm font-medium text-[#f1f5f9] transition-[background-color,border-color,color,transform] duration-150 hover:border-white/25 active:scale-[0.97] whitespace-nowrap"
         >
           <LinkedinLogo size={16} />
           <span>{copy.linkedin}</span>
@@ -139,7 +139,7 @@ export function ContactActionCluster() {
           href={localized.person.resume}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#11151c] px-4 py-2.5 text-sm font-medium text-[#cbd5e1] transition-colors duration-200 hover:border-white/25 hover:text-[#f1f5f9] active:scale-[0.98] whitespace-nowrap"
+          className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#11151c] px-4 py-2.5 text-sm font-medium text-[#cbd5e1] transition-[background-color,border-color,color,transform] duration-150 hover:border-white/25 hover:text-[#f1f5f9] active:scale-[0.97] whitespace-nowrap"
         >
           <FilePdf size={16} />
           <span>{copy.downloadResume}</span>

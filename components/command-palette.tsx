@@ -35,14 +35,14 @@ type CommandAction = {
 /**
  * Global Quick Menu dialog for fast navigation across sections, projects, and actions.
  */
-export function CommandPalette() {
+export function CommandPalette({ initialOpen = false }: { initialOpen?: boolean }) {
   const router = useRouter();
   const { lang } = useLanguage();
   const copy = uiCopy[lang];
   const localizedPortfolio = getPortfolioContent(lang);
   const localizedProjects = getProjectsContent(lang);
   const prefersReducedMotion = useReducedMotion();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialOpen);
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copiedNotice, setCopiedNotice] = useState(false);

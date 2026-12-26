@@ -155,7 +155,7 @@ export const uiCopy: Record<
       experienceSubtitle: "Engineering and cross-platform validation on a live EV ride-hailing ecosystem.",
       projectsTitle: "Selected Projects",
       projectsSubtitle:
-        "Deployed full-stack systems built across backend architecture, data modeling, AI workflows, and automated verification.",
+        "Deployed full-stack systems and frontend showcases built across backend architecture, UI engineering, AI workflows, and automated verification.",
       keyDecisionLabel: "Key decision: ",
       skillsTitle: "Engineering Toolkit",
       skillsSubtitle: "Technologies used across production builds, AWS infrastructure, and automated test suites.",
@@ -224,7 +224,7 @@ export const uiCopy: Record<
       experienceSubtitle: "Phát triển tính năng và kiểm chứng đa phân hệ trên nền tảng gọi xe điện thực tế.",
       projectsTitle: "Dự án tiêu biểu",
       projectsSubtitle:
-        "Các hệ thống full-stack đã triển khai từ kiến trúc backend, mô hình dữ liệu, luồng AI đến kiểm thử tự động.",
+        "Các hệ thống full-stack và sản phẩm frontend đã triển khai, kết hợp kiến trúc backend, kỹ thuật giao diện, luồng AI và kiểm thử tự động.",
       keyDecisionLabel: "Quyết định kỹ thuật: ",
       skillsTitle: "Công nghệ sử dụng",
       skillsSubtitle: "Công nghệ áp dụng trong triển khai thực tế, hạ tầng AWS và kiểm thử tự động.",
